@@ -199,7 +199,8 @@
   left: 0.69px; top: 0.69px;
   width: 40.333px;
   height: 44px;
-  object-fit: contain;
+  /* real profile photos (pfp-*.jpg), cropped head-and-shoulders */
+  object-fit: cover;
   -webkit-mask: url("/assets/img/offers/avatar-mask.svg") 0 0 / 100% 100% no-repeat;
   mask: url("/assets/img/offers/avatar-mask.svg") 0 0 / 100% 100% no-repeat;
 }
