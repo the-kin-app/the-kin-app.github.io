@@ -379,8 +379,14 @@
   color: var(--color-text);
 }
 .prose h2:first-of-type { margin-top: 0; }
+.prose h3 {
+  font-size: 15px;
+  margin: var(--space-5) 0 var(--space-2);
+  color: var(--color-text);
+}
 .prose p,
 .prose li { font-size: 14px; line-height: var(--leading-normal); color: #4A453D; }
+.prose p { margin: 0 0 var(--space-3); }
 .prose ul { margin: var(--space-2) 0; padding-left: var(--space-5); }
 .prose li { margin-bottom: var(--space-1); }
 
