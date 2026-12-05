@@ -14,7 +14,8 @@ waitlist submissions.
 ├── pitchdeck/index.html    The public pitch deck — swipeable slides (see below)
 ├── waitlist/index.html     The scan page — a three-slide banner + one-field signup, all above the fold
 ├── ads/index.html          The ad landing page — /waitlist/ plus a required school dropdown, and the only page paid social points at (see below)
-├── privacy-policy/index.html
+├── privacy-policy/index.html  The website's own policy (waitlist, surveys, forms)
+├── privacy/index.html      The min app's privacy policy. Generated: never edit by hand. Run scripts/privacy-from-min.py on legal/privacy-policy.md from the min repo
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)
