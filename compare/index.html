@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <!-- NOT RELEASED YET: noindex and not in sitemap.xml or llms.txt. Comparison page from the AEO suggestions doc (min/aeo/AEO suggestions 2026-11-23.md, section 3), widened to Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite. Publish after the beta starts, so min's row is live, not planned, and re-check the other rows first. To release: drop the robots meta, add the page to sitemap.xml and llms.txt, and link it from the homepage footer.
 
-     Built on the /partners/ page (same CSS, same JS, same floating
-     scene). The FAQPage JSON-LD in <head> is word for word the visible
-     FAQ: change both together. -->
+     Built from the homepage (/) as of 2026-12-07: same CSS, nook hero
+     with the offer cards, night room, FAQ and closer. Only the words and
+     the middle sections change. When the homepage's look changes,
+     rebuild this page from it rather than editing the two apart.
+
+     No data-variant on <html>: outside the QR landing A/B. The FAQPage
+     JSON-LD below is word for word the visible FAQ. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week | min</title>
 <meta name="description" content="Timeleft and 222 seat you with strangers on a set day. Meetup, Luma and Eventbrite list events weeks ahead. Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people. An honest side-by-side.">
-<meta name="theme-color" content="#2A2320">
+<meta name="theme-color" content="#2F333F">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://hellomin.app/compare/">
 
-<meta property="og:title" content="min vs other ways to meet people">
+<meta property="og:title" content="min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week | min">
 <meta property="og:description" content="min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week, side by side.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hellomin.app/compare/">
@@ -106,93 +110,700 @@
 }
 </script>
 
+
 <link rel="icon" href="/assets/img/min-character/floating-min-favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/landing.css">
-<link rel="stylesheet" href="/assets/css/partners.css?v=20260912a">
+<!-- ?v= is a cache bust — see the note on the same links in /waitlist/. -->
+<link rel="stylesheet" href="/assets/css/tokens.css?v=20260910b">
+<link rel="stylesheet" href="/assets/css/landing.css?v=20261105a">
+<link rel="stylesheet" href="/assets/css/home-hero.css?v=20260928a">
+<link rel="stylesheet" href="/assets/css/home-sections.css?v=20261009a">
+<link rel="stylesheet" href="/assets/css/activity-card.css?v=20261105b">
+<link rel="stylesheet" href="/assets/css/offer-flow.css?v=20261105b">
+<link rel="stylesheet" href="/assets/css/min-wave.css?v=20261104a">
+<!-- The styles this page adds. Desktop keeps the homepage's two
+     columns: the words on the left, and where the homepage has its
+     phone, a coverflow of min's offer cards. On phones it all stacks:
+     logo, headline, one line, the cards, the form. -->
 <style>
-  /* The comparison table: the only thing this page adds to partners.css. */
-  .vs-wrap { padding: var(--space-4, 16px); overflow-x: auto; }
-  .vs { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; color: var(--ink-primary); }
-  .vs th, .vs td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid rgba(15, 13, 20, 0.08); }
-  .vs thead th { font-weight: 700; color: var(--ink-secondary); font-size: 0.85rem; }
-  .vs tbody th { font-weight: 700; white-space: nowrap; }
-  .vs .vs-min th, .vs .vs-min td { color: var(--violet-ink); font-weight: 600; }
-  .vs tr:last-child th, .vs tr:last-child td { border-bottom: 0; }
+  /* ── the nook ───────────────────────────────────────────────
+     /c/ swaps the sunlit room for the nook render, treated the way
+     the app's chat screen treats its world (Figma min-app 2180:924):
+     the room is never shown sharp — it's blurred into light and
+     shade, and a vertical scrim (clear at the top and bottom, deeper
+     in the middle) plus a haze falling from the top blend it into the
+     base colour. The app's scrim runs at 0.55 because its text is
+     white; the hero's ink is dark, so the same stops run at about a
+     third of that. Two layers under the section's own ::before/::after
+     shades (z -1), so those still do their job on top. */
+  .hero--app.hero--cry { background: #e3dbd0; }
+  .nook { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  /* The blur runs top-down: the room is only lightly softened, and a
+     second, heavier-blurred copy on top is masked from full at the top
+     to nothing by the floor — haze up high, the furniture nearly in
+     focus where the cards stand. */
+  .nook__room {
+    position: absolute;
+    inset: -40px;   /* bleed past the edges so the blur has no pale rim */
+    background: #f0ebe2 url('/assets/img/nook-room.jpg') center 62% / cover no-repeat;
+    filter: blur(2.5px) saturate(1.05);
+  }
+  .nook__room--haze {
+    filter: blur(9px) saturate(1.05);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 18%, rgba(0,0,0,.45) 48%, transparent 72%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 18%, rgba(0,0,0,.45) 48%, transparent 72%);
+  }
+  .nook::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      /* haze off the top  [palette/haze/base · fade/list/*] */
+      linear-gradient(to bottom,
+        rgba(154, 147, 138, 0.30) 0%,
+        rgba(154, 147, 138, 0.22) 14%,
+        rgba(154, 147, 138, 0) 32%),
+      /* warm scrim  [color/scrim/warm*], bottom to top */
+      linear-gradient(to top,
+        rgba(240, 235, 226, 0.55) 0%,
+        rgba(92, 90, 87, 0.12) 20%,
+        rgba(59, 55, 40, 0.16) 62%,
+        rgba(81, 76, 63, 0.10) 75%,
+        rgba(194, 190, 183, 0) 100%);
+  }
+  @media (max-width: 800px) {
+    /* Portrait crops the wide render to its middle third: lean right so
+       the armchair and the window's glow stay in frame. */
+    .nook__room { background-position: 74% 62%; filter: blur(2px) saturate(1.05); }
+    .nook__room--haze { filter: blur(7px) saturate(1.05); }
+  }
+
+  /* ── min, standing in front of the cards ───────────────────────
+     A layer of the coverflow, after the track, so it draws over all
+     three cards. Sized and placed from --flow-scale, the same number
+     that shrinks the cards, so he stays planted on the front card's
+     bottom-right corner at every breakpoint.
+
+     He is min-wave.js: the eyeless body render from Figma (min-app
+     2762:2478) with live eyes on top (they blink every 3–7 s, follow
+     the cursor, or look around and at what you press on touch), and
+     the Figma reflection (2773:48) under his feet. The render carries
+     its own light and shade, so the page only adds what it owes the
+     scene: a contact shadow where he meets the floor, and a shadow cast
+     down-left onto the cards (the light is the nook's window, top
+     right). */
+  .wmin {
+    --wmin-w: calc(160px * var(--flow-scale));
+    position: absolute;
+    z-index: 5;
+    width: var(--wmin-w);
+    /* x: centred just inside the front card's right edge (177px from
+       the track's centre). y: the front card's bottom edge sits ~518px
+       down the track; his feet (0.879 of his width below his top) land
+       about a quarter of his width below it, on the floor in front of
+       the stack, so he stands in the room rather than on a card, and the
+       reflection has floor to fall on. */
+    left: calc(50% + 177px * var(--flow-scale) - var(--wmin-w) * 0.38);
+    top: calc(518px * var(--flow-scale) - var(--wmin-w) * 0.5);
+  }
+  .wmin .min-wave__body {
+    filter:
+      drop-shadow(-3px 6px 6px rgba(50, 38, 30, 0.18))
+      drop-shadow(-18px 24px 26px rgba(50, 38, 30, 0.14));
+  }
+  .wmin::before {          /* contact shadow under his feet */
+    content: '';
+    position: absolute;
+    left: 14%; right: 8%;
+    bottom: -10%;
+    height: 13%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(46, 35, 28, 0.3), rgba(46, 35, 28, 0.1) 55%, transparent);
+    filter: blur(4px);
+  }
+  @media (max-width: 800px) {
+    .wmin { --wmin-w: calc(166px * var(--flow-scale)); left: calc(50% + 177px * var(--flow-scale) - var(--wmin-w) * 0.62); }
+  }
+
+  /* The first two lines are the problem, set soft; the third is the
+     push, set loud. */
+  .hero--cry h1 { margin-bottom: 0; }
+  .hero--cry .cry-soft { font-weight: var(--font-weight-semibold); color: var(--ink-soft); }
+
+  /* The one line under the headline. Plain lede ink; only "effortless"
+     leans. */
+  .hero--app.hero--cry .cry-sub { margin: 18px 0 0; max-width: none; font-size: 20px; }
+  .hero--cry .cry-sub i { font-style: italic; font-weight: var(--font-weight-semibold); color: var(--ink); }
+
+  @media (min-width: 801px) {
+    .hero--app.hero--cry .shell { grid-template-columns: 1fr 1.05fr; }
+    .hero--cry .oflow { --flow-scale: 0.86; }
+  }
+  @media (min-width: 801px) and (max-width: 1100px) {
+    .hero--cry .oflow { --flow-scale: 0.7; }
+  }
+
+  @media (max-width: 800px) {
+    .hero--app.hero--cry .wordmark--hero { width: 112px; margin: 0 auto 10px; }
+    .hero--app.hero--cry h1 { font-size: clamp(1.75rem, 8.4vw, 3rem); line-height: 1.06; }
+    .hero--app.hero--cry .cry-sub { margin: 10px auto 0; font-size: 17px; }
+    /* The cards take the slack between the line and the form. */
+    .hero--cry .oflow { order: 4; --flow-scale: 0.6; margin: auto 0; padding-block: 12px; box-sizing: content-box; }
+    .hero--app.hero--cry .hero__actions { margin-top: 0; }
+    :root.is-short .hero--cry .oflow { --flow-scale: 0.46; padding-block: 6px; }
+    :root.is-short .hero--app.hero--cry .wordmark--hero { width: 84px; margin-bottom: 6px; }
+  }
+
+  /* ── the night room: the hero's nook, after dark ──────────
+     Everything below the hero used the homepage's dusk room; /c/ now
+     shows its own nook (the hero's render) graded to night: slate-blue
+     walls, moonlight through the oval window (nook-night.webp, made
+     from nook-room.jpg). Same crop as the hero, defocused the same way
+     home-sections.css defocuses the old room; its scrim stays on top. */
+  .night__room::before {
+    background: url('/assets/img/nook-night.webp') center 62% / cover no-repeat;
+    filter: blur(4px) saturate(1);
+  }
+  @media (max-width: 800px) {
+    .night__room::before { background-image: url('/assets/img/nook-night-mobile.webp'); background-position: 74% 62%; }
+  }
+
+  /* ── footer: contact and social logos ───────────────────── */
+  .footer__links { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .footer__social { display: inline-flex; align-items: center; gap: 14px; margin-left: 14px; }
+  .footer__social a { display: grid; place-items: center; padding: 4px; margin: -4px; }
+  .footer__social svg { display: block; }
+
+  /* ── questions, centred ─────────────────────────────────────
+     /c/ is one centred column; the FAQ follows it: heading and lede
+     centred, the list a centred column. Each question and answer stays
+     left-aligned inside its pebble, which reads better over several
+     lines and keeps the +/− at the right. */
+  .faq__head { text-align: center; }
+  .faq__head h2 { margin-inline: auto; }
+  .faq__head .lede { margin-inline: auto; max-width: 46ch; }
+  .faq__list { margin-inline: auto; }
+
+  /* ── effort → min (#how) ───────────────────────────────────
+     One centred column, lots of air, big type. Nothing boxed: the
+     questions are just words on a line. */
+  .effort { text-align: center; }
+  .effort__title {
+    max-width: 21ch;
+    margin: 0 auto;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  /* "effort", underlined by hand: two pen strokes that draw in once
+     the heading has risen. */
+  .effort__word { position: relative; display: inline-block; color: var(--night-amber); }
+  .effort__word svg {
+    position: absolute;
+    left: -2%; bottom: -0.2em;
+    width: 104%; height: 0.36em;
+    overflow: visible;
+  }
+  .effort__word path {
+    fill: none;
+    stroke: var(--night-amber);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 900ms cubic-bezier(0.65, 0, 0.35, 1) 700ms;
+  }
+  .in .effort__word path { stroke-dashoffset: 0; }
+
+  /* The questions. */
+  .qpath {
+    position: relative;
+    max-width: 1000px;
+    margin: clamp(56px, 9vh, 104px) auto 0;
+    aspect-ratio: 1000 / 640;
+  }
+  .qpath__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .qpath__lines--tall { display: none; }
+  .qpath__lines path {
+    fill: none;
+    stroke: rgba(250, 247, 242, 0.5);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;           /* drawn unless the script says otherwise */
+  }
+  .qpath__qs { list-style: none; margin: 0; padding: 0; }
+  .qpath__qs li {
+    position: absolute;
+    left: var(--x); top: var(--y);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    /* --p: 0 → 1 from effort-path.js; 1 without it */
+    opacity: var(--p, 1);
+    transform: translate(-50%, calc((1 - var(--p, 1)) * 14px));
+    filter: blur(calc((1 - var(--p, 1)) * 6px));
+    will-change: opacity, transform, filter;
+  }
+  .qpath__qs b {
+    font-size: clamp(1.15rem, 2.1vw, 1.6rem);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: color-mix(in srgb, var(--ink) 90%, transparent);
+  }
+  /* The thoughts it sets off: quieter, like an aside. */
+  .qpath__qs i {
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.35;
+    color: color-mix(in srgb, var(--ink) 56%, transparent);
+  }
+  .qpath__apps { display: flex; margin-top: 4px; }
+  .qpath__apps img {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    box-shadow: 0 0 0 1.5px rgba(30, 33, 44, 0.9), 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+  .qpath__apps img + img { margin-left: -5px; }
+
+  /* min. */
+  .effort__min {
+    display: grid;
+    justify-items: center;
+    margin-top: clamp(120px, 20vh, 220px);
+  }
+  .effort__help {
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  /* min, the floating PNG (square, soft padding round him). His resting
+     place is perched at the end of the line, set by `translate`; the
+     scroll flight from the top-left is a `transform` that floatMin()
+     writes, so the two compose and he always lands exactly here. */
+  .effort__help { margin-top: clamp(40px, 6vh, 64px); }
+  .effort__helptext { position: relative; display: inline-block; }
+  /* Only the words rise in; min is outside that fade so he can be seen
+     from the moment he leaves the corner. */
+  .effort__helpwords { display: inline-block; }
+  /* "effortless" answers the first heading's amber "effort". */
+  .effort__less { font-style: normal; color: var(--night-amber); }
+  .effort__float {
+    position: absolute;
+    left: 100%; top: 50%;
+    width: clamp(110px, 10vw, 150px);
+    aspect-ratio: 1;
+    translate: -14% -62%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
   @media (max-width: 720px) {
+    /* Little room past the line on a phone: he perches above its end. */
+    .effort__float { width: 92px; translate: -62% -96%; }
+  }
+  .effort__float::before {          /* his warm glow on the room */
+    content: '';
+    position: absolute;
+    inset: -45%;
+    background: radial-gradient(closest-side, rgba(251, 205, 159, 0.32), rgba(251, 205, 159, 0.08) 60%, transparent);
+    z-index: -1;
+  }
+  .effort__float img { display: block; width: 100%; height: 100%; }
+
+  .effort__min .acard {
+    margin-top: clamp(36px, 6vh, 64px);
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+    filter: blur(8px);
+    transition:
+      opacity 900ms ease 250ms,
+      transform 1100ms cubic-bezier(0.16, 1, 0.3, 1) 250ms,
+      filter 900ms ease 250ms;
+  }
+  .effort__min.in .acard { opacity: 1; transform: none; filter: none; }
+  /* Three answers in a row under the card; stacked on phones. */
+  .effort__wins {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 4vw, 56px);
+    max-width: 960px;
+    margin: clamp(48px, 8vh, 80px) auto 0;
+    padding: 0;
+  }
+  .effort__wins b {
+    display: block;
+    font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+  }
+  .effort__wins span {
+    display: block;
+    margin-top: 6px;
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: color-mix(in srgb, var(--ink) 66%, transparent);
+    text-wrap: pretty;
+  }
+  .effort__go {
+    margin: clamp(40px, 7vh, 64px) 0 0;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--night-amber);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .effort__word path { stroke-dashoffset: 0; transition: none; }
+    .effort__min .acard { opacity: 1; transform: none; filter: none; transition: none; }
+  }
+
+  /* Phones: the tall zigzag. */
+  @media (max-width: 720px) {
+    .qpath { aspect-ratio: 360 / 920; max-width: 420px; }
+    .qpath__lines--wide { display: none; }
+    .qpath__lines--tall { display: block; }
+    .qpath__qs li { left: var(--mx); top: var(--my); gap: 4px; }
+    .qpath__qs b { font-size: 1.12rem; }
+    .qpath__qs i { font-size: 13.5px; white-space: normal; width: 205px; text-align: center; }
+    .qpath__apps img { width: 22px; height: 22px; border-radius: 6px; }
+    .effort__wins { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 340px; }
+  }
+  @media (max-width: 385px) { .effort__min .acard { zoom: 0.88; } }
+
+  /* ── /compare/: the side-by-side table, in a dark resin panel ── */
+  .vs-panel { max-width: 1080px; margin: clamp(48px, 8vh, 80px) auto 0; padding: clamp(12px, 2vw, 24px); border-radius: var(--radius-2xl); text-align: left; overflow-x: auto; }
+  .vs { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+  .vs th, .vs td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid rgba(250, 247, 242, 0.1); }
+  .vs thead th { font-size: 13px; font-weight: var(--font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .vs tbody th { font-weight: var(--font-weight-bold); white-space: nowrap; }
+  .vs td { color: color-mix(in srgb, var(--ink) 80%, transparent); }
+  .vs .vs-min th, .vs .vs-min td { color: var(--night-amber); font-weight: var(--font-weight-semibold); }
+  .vs tr:last-child th, .vs tr:last-child td { border-bottom: 0; }
+  /* four 'fits better' cards: two by two, not three and one */
+  #fit .facts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 720px) { #fit .facts__grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
     .vs, .vs tbody, .vs tr, .vs th, .vs td { display: block; }
     .vs thead { display: none; }
-    .vs tr { padding: 12px 0; border-bottom: 1px solid rgba(15, 13, 20, 0.08); }
+    .vs tr { padding: 14px 4px; border-bottom: 1px solid rgba(250, 247, 242, 0.1); }
     .vs tr:last-child { border-bottom: 0; }
     .vs tbody th, .vs td { border: 0; padding: 3px 0; white-space: normal; }
-    .vs tbody th { font-size: 1.05rem; padding-bottom: 6px; }
-    .vs td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--ink-secondary); }
+    .vs tbody th { font-size: 1.1rem; padding-bottom: 6px; }
+    .vs td::before { content: attr(data-label) ": "; font-weight: var(--font-weight-bold); color: color-mix(in srgb, var(--ink) 60%, transparent); }
+    .vs .vs-min td::before { color: color-mix(in srgb, var(--night-amber) 70%, transparent); }
   }
 </style>
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
-</script>
-<script>document.documentElement.classList.add('reveal-armed');</script>
-</head>
-<body class="pt">
 
-<div class="env" aria-hidden="true">
-  <span class="fog fog--1"></span>
-  <span class="fog fog--2"></span>
-  <span class="fog fog--3"></span>
-</div>
-<canvas id="scene" aria-hidden="true"></canvas>
+<script>
+/* One screen, in pixels, written once. The browser's toolbars retract as you
+   scroll and svh moves with them, which grew the hero and shoved the signup
+   down the page mid-scroll. Re-measured only when the WIDTH changes — i.e.
+   on rotation — so a height-only resize (the toolbar) can never reflow the
+   page. Inline and synchronous so the first paint already has the value. */
+(function(){var d=document.documentElement,w=-1;function pin(){if(innerWidth===w)return;
+w=innerWidth;d.style.setProperty('--vh-fixed',innerHeight+'px');
+d.classList.toggle('is-short',innerHeight<=700);
+d.classList.toggle('is-tiny',innerHeight<=600);}
+pin();addEventListener('resize',pin,{passive:true});
+addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})();
+</script>
+</head>
+<body>
+
+<div class="rail" aria-hidden="true"></div>
 
 <main>
 
-  <section class="pt-hero" data-reveal>
+  <!-- ── hero ─────────────────────────────────────────────── -->
+  <section class="hero hero--app hero--cry" id="top" data-reveal>
+    <div class="nook" aria-hidden="true"><div class="nook__room"></div><div class="nook__room nook__room--haze"></div></div>
     <div class="shell">
-      <h1 class="visually-hidden">min vs other ways to meet people</h1>
+      <div class="hero__copy">
 
-      <div class="wordmark--hero" role="img" aria-label="min">
-        <span class="wordmark__bloom" aria-hidden="true"></span>
-        <span class="wordmark__glass wordmark__glass--shadow" aria-hidden="true"></span>
-        <span class="wordmark__glass" aria-hidden="true"></span>
-        <span class="wordmark__dot" aria-hidden="true"></span>
-        <div class="wordmark__min" aria-hidden="true">
-          <div class="min min--hero" data-min data-phase="1.9"></div>
+      <!-- The min · Resin wordmark artwork, minus the i-dot: min sits in
+           that gap. Inlined (not <img>) so the glass panels' backdrop-filter
+           can actually sample the page behind it. Forms once on load, same
+           beat sheet as the app's splash screen (SplashScreen.swift /
+           Figma "Splash · motion" 288:693): shade pools first, then the
+           mark's edge, then its fill+bloom, then min. -->
+      <div class="wordmark--hero wordmark--hero-resin" role="img" aria-label="min">
+        <svg class="wordmark-resin-svg" viewBox="0 0 182 107" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<!-- the glow: a blurred duplicate of the letterforms themselves, not a
+     generic ellipse behind them — so it reads as light coming off the
+     mark's own shape rather than a floodlight placed behind it. -->
+<g class="wordmark-glow-group" filter="url(#wordmarkGlow)">
+<path d="M79.035 58.175C79.016 53.061 75.355 49.128 70.409 48.99C65.713 48.858 61.389 52.498 61.358 57.489L61.224 78.159C61.206 80.999 58.571 82.913 55.976 82.978C53.392 83.043 50.505 81.121 50.507 78.182L50.528 58.175C50.509 53.061 46.848 49.128 41.902 48.99C37.206 48.858 32.882 52.498 32.851 57.489L32.717 78.159C32.699 80.999 30.064 82.913 27.469 82.978C24.885 83.043 21.998 81.121 22 78.182L22.021 57.238C22.369 47.569 29.855 39.669 39.287 38.543C45.689 37.78 51.803 40.166 55.942 44.488C59.019 41.273 63.173 39.095 67.794 38.543C78.964 37.211 89.256 45.469 89.717 56.861L89.738 78.295C89.74 81.054 86.947 82.886 84.596 82.972C82.041 83.064 79.123 81.265 79.11 78.418L79.031 58.177L79.035 58.175Z" fill="#FFF6E6"/>
+<path d="M110.333 78.2095C109.824 81.136 107.628 82.9559 104.837 82.9768C102.463 82.9936 99.4845 81.1674 99.4845 78.3225L99.472 44.5076C99.472 41.6208 102.367 39.7193 104.883 39.7381C107.398 39.757 110.235 41.6878 110.244 44.5306L110.335 78.2137L110.333 78.2095Z" fill="#FFF6E6"/>
+<path d="M148.595 58.1752C148.576 53.0606 144.915 49.1279 139.969 48.9898C135.273 48.858 130.949 52.4979 130.918 57.489L130.784 78.1587C130.766 80.9994 128.131 82.9135 125.536 82.9783C122.952 83.0432 120.065 81.1208 120.067 78.1817L120.088 57.238C120.436 47.5695 127.922 39.6685 137.354 38.5431C148.524 37.2106 158.816 45.4692 159.277 56.8615L159.298 78.2947C159.3 81.0538 156.507 82.8863 154.156 82.972C151.601 83.0641 148.683 81.2651 148.67 78.4181L148.591 58.1773L148.595 58.1752Z" fill="#FFF6E6"/>
+</g>
+<!-- Formed one letter at a time, m → i → n, edge before fill within
+     each letter (see wm-form-* keyframes) -- each letter's own fill still
+     shares the single wordmarkShadow filter (a large enough region that
+     applying it per-letter doesn't reintroduce the seam three separate
+     small-region filters caused earlier). -->
+<g class="wordmark-letter wordmark-letter--m">
+<g filter="url(#wordmarkShadow)">
+<path d="M79.035 58.175C79.016 53.061 75.355 49.128 70.409 48.99C65.713 48.858 61.389 52.498 61.358 57.489L61.224 78.159C61.206 80.999 58.571 82.913 55.976 82.978C53.392 83.043 50.505 81.121 50.507 78.182L50.528 58.175C50.509 53.061 46.848 49.128 41.902 48.99C37.206 48.858 32.882 52.498 32.851 57.489L32.717 78.159C32.699 80.999 30.064 82.913 27.469 82.978C24.885 83.043 21.998 81.121 22 78.182L22.021 57.238C22.369 47.569 29.855 39.669 39.287 38.543C45.689 37.78 51.803 40.166 55.942 44.488C59.019 41.273 63.173 39.095 67.794 38.543C78.964 37.211 89.256 45.469 89.717 56.861L89.738 78.295C89.74 81.054 86.947 82.886 84.596 82.972C82.041 83.064 79.123 81.265 79.11 78.418L79.031 58.177L79.035 58.175Z" fill="url(#paint0_linear_503_356)" shape-rendering="crispEdges"/>
+<path d="M50.8281 58.1735C50.8084 52.9093 47.0293 48.8329 41.9102 48.6901C37.0643 48.554 32.583 52.3103 32.5508 57.487L32.417 78.1569C32.4003 80.7881 29.9459 82.616 27.4619 82.6784C26.2425 82.709 24.9436 82.2686 23.9531 81.4723C22.9664 80.679 22.2989 79.5452 22.2998 78.1823L22.3213 57.2487C22.6639 47.7305 30.0343 39.9494 39.3223 38.8405C45.6278 38.089 51.6497 40.4399 55.7256 44.696L55.9424 44.9215L56.1592 44.695C59.1899 41.5285 63.2803 39.384 67.8291 38.8405C78.8347 37.5281 88.9632 45.6651 89.417 56.8727L89.4385 78.2956C89.4393 79.5651 88.7985 80.6336 87.8594 81.404C86.9169 82.1771 85.6932 82.632 84.585 82.6725C83.3769 82.7159 82.0766 82.3107 81.0811 81.5583C80.1512 80.8553 79.5014 79.8619 79.4189 78.6598L79.4102 78.4167L79.3311 58.362L79.3359 58.36L79.335 58.1735C79.3152 52.9093 75.5361 48.8329 70.417 48.6901C65.5712 48.5541 61.0899 52.3104 61.0576 57.487L60.9238 78.1569C60.9071 80.7881 58.4528 82.616 55.9688 82.6784C54.7493 82.7091 53.4504 82.2686 52.46 81.4723C51.4733 80.679 50.8057 79.5452 50.8066 78.1823L50.8281 58.1754V58.1735Z" fill="none" stroke="url(#paint1_linear_503_356)" stroke-width="0.6" shape-rendering="crispEdges"/>
+</g>
+<path d="M79.035 58.175C79.016 53.061 75.355 49.128 70.409 48.99C65.713 48.858 61.389 52.498 61.358 57.489L61.224 78.159C61.206 80.999 58.571 82.913 55.976 82.978C53.392 83.043 50.505 81.121 50.507 78.182L50.528 58.175C50.509 53.061 46.848 49.128 41.902 48.99C37.206 48.858 32.882 52.498 32.851 57.489L32.717 78.159C32.699 80.999 30.064 82.913 27.469 82.978C24.885 83.043 21.998 81.121 22 78.182L22.021 57.238C22.369 47.569 29.855 39.669 39.287 38.543C45.689 37.78 51.803 40.166 55.942 44.488C59.019 41.273 63.173 39.095 67.794 38.543C78.964 37.211 89.256 45.469 89.717 56.861L89.738 78.295C89.74 81.054 86.947 82.886 84.596 82.972C82.041 83.064 79.123 81.265 79.11 78.418L79.031 58.177L79.035 58.175Z" fill="none" stroke="url(#paint2_linear_503_356)" stroke-width="0.9"/>
+</g>
+<g class="wordmark-letter wordmark-letter--i">
+<g filter="url(#wordmarkShadow)">
+<path d="M110.333 78.2095C109.824 81.136 107.628 82.9559 104.837 82.9768C102.463 82.9936 99.4845 81.1674 99.4845 78.3225L99.472 44.5076C99.472 41.6208 102.367 39.7193 104.883 39.7381C107.398 39.757 110.235 41.6878 110.244 44.5306L110.335 78.2137L110.333 78.2095Z" fill="url(#paint3_linear_503_356)" shape-rendering="crispEdges"/>
+<path d="M104.88 40.0378C106.067 40.0467 107.339 40.5091 108.313 41.3073C109.223 42.0536 109.856 43.0795 109.935 44.2878L109.944 44.532L110.035 78.1687C109.546 80.9486 107.474 82.6557 104.834 82.6755C103.718 82.6832 102.445 82.2567 101.454 81.4861C100.467 80.7181 99.7845 79.6302 99.7845 78.322L99.7718 44.5075L99.7796 44.2595C99.8567 43.0344 100.501 42.007 101.422 41.2673C102.408 40.4755 103.694 40.029 104.88 40.0378Z" fill="none" stroke="url(#paint4_linear_503_356)" stroke-width="0.6" shape-rendering="crispEdges"/>
+</g>
+<path d="M110.333 78.2095C109.824 81.136 107.628 82.9559 104.837 82.9768C102.463 82.9936 99.4845 81.1674 99.4845 78.3225L99.472 44.5076C99.472 41.6208 102.367 39.7193 104.883 39.7381C107.398 39.757 110.235 41.6878 110.244 44.5306L110.335 78.2137L110.333 78.2095Z" fill="none" stroke="url(#paint5_linear_503_356)" stroke-width="0.9"/>
+</g>
+<g class="wordmark-letter wordmark-letter--n">
+<g filter="url(#wordmarkShadow)">
+<path d="M148.595 58.1752C148.576 53.0606 144.915 49.1279 139.969 48.9898C135.273 48.858 130.949 52.4979 130.918 57.489L130.784 78.1587C130.766 80.9994 128.131 82.9135 125.536 82.9783C122.952 83.0432 120.065 81.1208 120.067 78.1817L120.088 57.238C120.436 47.5695 127.922 39.6685 137.354 38.5431C148.524 37.2106 158.816 45.4692 159.277 56.8615L159.298 78.2947C159.3 81.0538 156.507 82.8863 154.156 82.972C151.601 83.0641 148.683 81.2651 148.67 78.4181L148.591 58.1773L148.595 58.1752Z" fill="url(#paint6_linear_503_356)" shape-rendering="crispEdges"/>
+<path d="M137.389 38.8415C148.223 37.5491 158.206 45.4134 158.949 56.3503L158.977 56.8737L158.998 78.2946C158.999 79.5644 158.358 80.6334 157.419 81.404C156.476 82.177 155.253 82.6321 154.145 82.6725C152.937 82.716 151.636 82.3109 150.64 81.5583C149.648 80.8085 148.976 79.7282 148.97 78.4167L148.891 58.362L148.896 58.36L148.895 58.1745C148.876 52.9096 145.097 48.8332 139.978 48.6901C135.131 48.5541 130.65 52.3101 130.618 57.487L130.484 78.1569C130.466 80.789 128.013 82.6163 125.529 82.6784C124.309 82.709 123.011 82.2687 122.02 81.4723C121.033 80.6789 120.366 79.5451 120.367 78.1823L120.388 57.2379C120.737 47.725 128.105 39.9493 137.389 38.8415Z" fill="none" stroke="url(#paint7_linear_503_356)" stroke-width="0.6" shape-rendering="crispEdges"/>
+</g>
+<path d="M148.595 58.1752C148.576 53.0606 144.915 49.1279 139.969 48.9898C135.273 48.858 130.949 52.4979 130.918 57.489L130.784 78.1587C130.766 80.9994 128.131 82.9135 125.536 82.9783C122.952 83.0432 120.065 81.1208 120.067 78.1817L120.088 57.238C120.436 47.5695 127.922 39.6685 137.354 38.5431C148.524 37.2106 158.816 45.4692 159.277 56.8615L159.298 78.2947C159.3 81.0538 156.507 82.8863 154.156 82.972C151.601 83.0641 148.683 81.2651 148.67 78.4181L148.591 58.1773L148.595 58.1752Z" fill="none" stroke="url(#paint8_linear_503_356)" stroke-width="0.9"/>
+</g>
+<g class="wordmark-flash" fill="#fff">
+<path d="M79.035 58.175C79.016 53.061 75.355 49.128 70.409 48.99C65.713 48.858 61.389 52.498 61.358 57.489L61.224 78.159C61.206 80.999 58.571 82.913 55.976 82.978C53.392 83.043 50.505 81.121 50.507 78.182L50.528 58.175C50.509 53.061 46.848 49.128 41.902 48.99C37.206 48.858 32.882 52.498 32.851 57.489L32.717 78.159C32.699 80.999 30.064 82.913 27.469 82.978C24.885 83.043 21.998 81.121 22 78.182L22.021 57.238C22.369 47.569 29.855 39.669 39.287 38.543C45.689 37.78 51.803 40.166 55.942 44.488C59.019 41.273 63.173 39.095 67.794 38.543C78.964 37.211 89.256 45.469 89.717 56.861L89.738 78.295C89.74 81.054 86.947 82.886 84.596 82.972C82.041 83.064 79.123 81.265 79.11 78.418L79.031 58.177L79.035 58.175Z"/>
+<path d="M110.333 78.2095C109.824 81.136 107.628 82.9559 104.837 82.9768C102.463 82.9936 99.4845 81.1674 99.4845 78.3225L99.472 44.5076C99.472 41.6208 102.367 39.7193 104.883 39.7381C107.398 39.757 110.235 41.6878 110.244 44.5306L110.335 78.2137L110.333 78.2095Z"/>
+<path d="M148.595 58.1752C148.576 53.0606 144.915 49.1279 139.969 48.9898C135.273 48.858 130.949 52.4979 130.918 57.489L130.784 78.1587C130.766 80.9994 128.131 82.9135 125.536 82.9783C122.952 83.0432 120.065 81.1208 120.067 78.1817L120.088 57.238C120.436 47.5695 127.922 39.6685 137.354 38.5431C148.524 37.2106 158.816 45.4692 159.277 56.8615L159.298 78.2947C159.3 81.0538 156.507 82.8863 154.156 82.972C151.601 83.0641 148.683 81.2651 148.67 78.4181L148.591 58.1773L148.595 58.1752Z"/>
+</g>
+<defs>
+<filter id="wordmarkShadow" x="-6" y="12.4" width="194" height="94.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.968627 0 0 0 0 0.913725 0 0 0 0 0.815686 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="4"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.290196 0 0 0 0 0.25098 0 0 0 0 0.203922 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow" result="effect2_dropShadow"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow" result="shape"/>
+</filter>
+<filter id="wordmarkGlow" x="-20" y="-10" width="222" height="127" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="3.2" in="SourceGraphic"/>
+</filter>
+<linearGradient id="paint0_linear_503_356" x1="22.7007" y1="52.8513" x2="62.4749" y2="94.1266" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.88"/>
+<stop offset="0.34" stop-color="#FFFBF3" stop-opacity="0.46"/>
+<stop offset="0.62" stop-color="#F2E3C8" stop-opacity="0.3"/>
+<stop offset="1" stop-color="white" stop-opacity="0.78"/>
+</linearGradient>
+<linearGradient id="paint1_linear_503_356" x1="22.7007" y1="52.8513" x2="62.4749" y2="94.1266" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.85"/>
+<stop offset="0.55" stop-color="#F7E9D0" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#FFFBF3" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="paint2_linear_503_356" x1="22.7007" y1="52.8513" x2="62.4749" y2="94.1266" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.5" stop-color="#F7E9D0" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#FFFBF3" stop-opacity="0.9"/>
+</linearGradient>
+<linearGradient id="paint3_linear_503_356" x1="99.5844" y1="53.7534" x2="112.454" y2="55.9615" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.88"/>
+<stop offset="0.34" stop-color="#FFFBF3" stop-opacity="0.46"/>
+<stop offset="0.62" stop-color="#F2E3C8" stop-opacity="0.3"/>
+<stop offset="1" stop-color="white" stop-opacity="0.78"/>
+</linearGradient>
+<linearGradient id="paint4_linear_503_356" x1="99.5844" y1="53.7534" x2="112.454" y2="55.9615" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.85"/>
+<stop offset="0.55" stop-color="#F7E9D0" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#FFFBF3" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="paint5_linear_503_356" x1="99.5844" y1="53.7534" x2="112.454" y2="55.9615" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.5" stop-color="#F7E9D0" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#FFFBF3" stop-opacity="0.9"/>
+</linearGradient>
+<linearGradient id="paint6_linear_503_356" x1="120.473" y1="52.8514" x2="155.62" y2="73.975" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.88"/>
+<stop offset="0.34" stop-color="#FFFBF3" stop-opacity="0.46"/>
+<stop offset="0.62" stop-color="#F2E3C8" stop-opacity="0.3"/>
+<stop offset="1" stop-color="white" stop-opacity="0.78"/>
+</linearGradient>
+<linearGradient id="paint7_linear_503_356" x1="120.473" y1="52.8514" x2="155.62" y2="73.975" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.85"/>
+<stop offset="0.55" stop-color="#F7E9D0" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#FFFBF3" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="paint8_linear_503_356" x1="120.473" y1="52.8514" x2="155.62" y2="73.975" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.5" stop-color="#F7E9D0" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#FFFBF3" stop-opacity="0.9"/>
+</linearGradient>
+</defs>
+        </svg>
+        <div class="wordmark__min wordmark__min--resin" aria-hidden="true">
+          <img class="min min--hero" src="/assets/img/min-character/floating%20Min.png" alt="">
         </div>
       </div>
 
-      <div class="pt-eyebrow rise" data-delay="1">min vs Timeleft, 222, Meetup and more</div>
-
-      <h2 class="rise" data-delay="2">Today vs next week.</h2>
-
-      <p class="lede rise" data-delay="3">
-        Most ways to meet people run on a schedule: a dinner booked for Wednesday, an event next month. min is for the free hour you have right now, alone or with people.
-      </p>
-
-      <div class="pt-hero__cta rise" data-delay="4">
-        <a class="btn btn--primary btn--lg" href="#table">
-          <span class="btn__fill" aria-hidden="true"></span>
-          <span class="btn__label">See the side-by-side</span>
-        </a>
+      <h1 class="rise" data-delay="2">
+        <span class="hero__line cry-soft">most apps plan</span>
+        <span class="hero__line cry-soft">for next week.</span>
+        <span class="hero__line hero__line--lit">min is for right now.</span>
+      </h1>
+      <p class="lede cry-sub rise" data-delay="3">An <i>honest</i> side-by-side with Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite.</p>
+      <!-- The signup itself, not a link to it: /waitlist is one more tap
+           between wanting in and being in. Same <form> contract, same
+           Worker, bound by waitlist-form.js. -->
+      <div class="hero__actions">
+        <div class="signup-block rise" data-delay="4">
+          <form class="signup" data-signup novalidate>
+            <div class="signup__row">
+              <input class="signup__input" id="hero-email" type="email" name="email" required
+                     placeholder="you@example.com" autocomplete="email" inputmode="email"
+                     aria-label="Your email">
+              <button class="btn btn--primary btn--lg" type="submit">
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span class="btn__flash" aria-hidden="true"></span>
+                <span class="btn__label">Join waitlist</span>
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <!-- Honeypot: hidden from humans, bots tend to fill it. Leave empty. -->
+            <input class="visually-hidden" type="text" name="website"
+                   tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="field-error" role="alert"></p>
+            <p class="status" role="status"></p>
+          </form>
+          <div class="signup__done" data-signup-done hidden>
+            <span class="signup__tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+            </span>
+            <div>
+              <strong>You're on the list</strong>
+              <span>We'll email you the moment min opens in your neighbourhood</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fineprint rise" data-delay="5">Launching for <b>all Helsinki-area students</b> first. Coming <b>Early 2027</b>.</p>
       </div>
 
-      <p class="fineprint rise" data-delay="5">
-        min launches for Helsinki-area students in early 2027.
-      </p>
+      <!-- min's live offers, as the app shows them: a coverflow of the
+           Figma offer card (activity-card.css; min-app › 11 Offer card,
+           node 2730:969), placed by offer-flow.css and stepped by
+           offer-flow.js. Example offers: the photos are generated and the
+           venues made up, so no real business or person is implied. -->
+      <div class="oflow rise" data-delay="4" data-offer-flow tabindex="0"
+           role="region" aria-roledescription="carousel" aria-label="Example offers from min">
+        <div class="oflow__track">
+          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="1 of 4: Coffee and chat">
+            <div class="acard__head"><p class="acard__kind">group activity</p><p class="acard__time" data-countdown="400"><span class="acard__in">starts in</span><span class="acard__clock">06:40</span></p><p class="acard__status">live now</p></div>
+            <div class="acard__photo">
+              <img src="/assets/img/offers/photo-coffee.jpg" alt="Friends chatting over coffee and cinnamon buns in a cosy café" width="720" height="576" decoding="async">
+              <div class="acard__words">
+                <p class="acard__title">Coffee and chat</p>
+                <p class="acard__venue">@ Kahvila Kanelitaivas</p><p class="acard__length">~30 mins</p>
+                <p class="acard__blurb">Warm coffee, fresh pulla and a quick casual chat with people you might vibe with ;)</p>
+              </div>
+            </div>
+            <div class="acard__panels">
+              <div class="acard__panel acard__who"><ul class="acard__people"><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-jane.png" alt="" width="132" height="125"></span><span><span class="acard__name">Jane</span><span class="acard__common" aria-label="In common: same uni"><span>same uni</span></span></span></li><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-tim.png" alt="" width="132" height="125"></span><span><span class="acard__name">Tim</span><span class="acard__common" aria-label="In common: film nerd"><span>film nerd</span></span></span></li></ul><div class="acard__spots" aria-hidden="true"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"></div><p class="acard__filled">2 of 5 spots filled</p></div>
+              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">☕</span><span><span>Coffee</span><br><span class="acard__price">€3.50</span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🥐</span><span><span>Coffee &amp; pulla set</span><br><span class="acard__price"><s>€6.00</s> <b>€5.25</b></span></span></li></ul></div>
+            </div>
+          </div>
+          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="2 of 4: Board game night">
+            <div class="acard__head"><p class="acard__kind">group activity</p><p class="acard__time" data-countdown="735"><span class="acard__in">starts in</span><span class="acard__clock">12:15</span></p><p class="acard__status">live now</p></div>
+            <div class="acard__photo">
+              <img src="/assets/img/offers/photo-boardgames.jpg" alt="Friends laughing around a board game in a warm game café" width="720" height="576" decoding="async">
+              <div class="acard__words">
+                <p class="acard__title">Board game night</p>
+                <p class="acard__venue">@ Noppakolo Game Café</p><p class="acard__length">~2 hours</p>
+                <p class="acard__blurb">Pull up a chair, learn a new game and play a few rounds with fellow game nerds.</p>
+              </div>
+            </div>
+            <div class="acard__panels">
+              <div class="acard__panel acard__who"><ul class="acard__people"><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-dalia.png" alt="" width="132" height="125"></span><span><span class="acard__name">Dalia</span><span class="acard__common" aria-label="In common: D&amp;D, sci-fi"><span>D&amp;D</span><span>sci-fi</span></span></span></li></ul><div class="acard__spots" aria-hidden="true"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"></div><p class="acard__filled">1 of 4 spots filled</p></div>
+              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🎲</span><span><span>Table fee</span><br><span class="acard__price">€4.00</span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🍺</span><span><span>Table + a drink</span><br><span class="acard__price"><s>€9.00</s> <b>€7.50</b></span></span></li></ul></div>
+            </div>
+          </div>
+          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="3 of 4: Bouldering drop-in">
+            <div class="acard__head"><p class="acard__kind">group activity</p><p class="acard__time" data-countdown="870"><span class="acard__in">starts in</span><span class="acard__clock">14:30</span></p><p class="acard__status">live now</p></div>
+            <div class="acard__photo">
+              <img src="/assets/img/offers/photo-bouldering.jpg" alt="A climber on a bouldering wall while two friends cheer from the mat" width="720" height="576" decoding="async">
+              <div class="acard__words">
+                <p class="acard__title">Bouldering drop-in</p>
+                <p class="acard__venue">@ Otelauta Bouldering</p><p class="acard__length">~90 mins</p>
+                <p class="acard__blurb">First-timer friendly. Try a few problems, cheer each other on, juice after.</p>
+              </div>
+            </div>
+            <div class="acard__panels">
+              <div class="acard__panel acard__who"><ul class="acard__people"><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-tim.png" alt="" width="132" height="125"></span><span><span class="acard__name">Tim</span><span class="acard__common" aria-label="In common: first-timer"><span>first-timer</span></span></span></li><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-dalia.png" alt="" width="132" height="125"></span><span><span class="acard__name">Dalia</span><span class="acard__common" aria-label="In common: sci-fi"><span>sci-fi</span></span></span></li></ul><div class="acard__spots" aria-hidden="true"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"></div><p class="acard__filled">2 of 3 spots filled</p></div>
+              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🧗</span><span><span>Student day pass</span><br><span class="acard__price"><s>€14.00</s> <b>€11.00</b></span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">👟</span><span><span>Shoe rental</span><br><span class="acard__price">€4.00</span></span></li></ul></div>
+            </div>
+          </div>
+          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="4 of 4: A quiet museum hour">
+            <div class="acard__head"><p class="acard__kind">solo activity</p><p class="acard__time" data-countdown="180"><span class="acard__in">starts in</span><span class="acard__clock">03:00</span></p><p class="acard__status">open now</p></div>
+            <div class="acard__photo">
+              <img src="/assets/img/offers/photo-museum.jpg" alt="Someone looking at a large abstract painting in a quiet, light-filled gallery" width="720" height="576" decoding="async">
+              <div class="acard__words">
+                <p class="acard__title">A quiet museum hour</p>
+                <p class="acard__venue">@ Valohalli Art Museum</p><p class="acard__length">~1 hour</p>
+                <p class="acard__blurb">A slow wander through the new exhibition, at your own pace. No one to wait for.</p>
+              </div>
+            </div>
+            <div class="acard__panels">
+              <div class="acard__panel acard__who acard__who--solo"><div class="acard__solo"><b>Just you</b><span>no group to fill, so go whenever you like</span></div></div>
+              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🎟</span><span><span>Student ticket</span><br><span class="acard__price">€10.00</span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">☕</span><span><span>Ticket + coffee</span><br><span class="acard__price"><s>€14.00</s> <b>€12.00</b></span></span></li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="wmin min-wave" data-min-wave data-reflect aria-hidden="true"></div>
+      </div>
+
     </div>
+
+    <a class="scroll-cta" href="#how" aria-label="Scroll to learn more">
+      <span class="scroll-cta__label">See more</span>
+      <svg class="scroll-cta__chevron" width="14" height="8" viewBox="0 0 14 8" fill="none" aria-hidden="true">
+        <path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
   </section>
 
-  <div class="pt-body">
+  <!-- ══════════════════════════════════════════════════════════
+       THE NIGHT ROOM
 
-    <section class="pt-section" id="table" data-reveal>
+       Everything below the hero shares ONE environment: the dusk
+       render of the hero's own room held still behind all four sections,
+       so scrolling reads as moving through a single space rather
+       than past four backdrops. The hero keeps its own daylight —
+       the cut between the two is deliberate, not a gradient.
+
+       The raw render sits at L≈0.15–0.27, the exact middle where
+       neither cream nor graphite ink clears 4.5:1. The scrim in
+       .night__room::after is what buys cream its contrast; don't
+       lighten it without re-checking the text on top.
+       ══════════════════════════════════════════════════════════ -->
+  <div class="night">
+    <div class="night__room" aria-hidden="true">
+      <span class="night__fog night__fog--1"></span>
+      <span class="night__fog night__fog--2"></span>
+    </div>
+
+    <!-- ── the side-by-side ──────────────────────────────────
+         DRAFT FACTS, checked on 2026-12-07 against each app's own site
+         or App Store listing and press. Prices and city counts move, so
+         the table names none. Re-check before release. -->
+    <section class="effort" id="how" data-reveal>
       <div class="shell">
-        <p class="pt-kicker rise">Side by side</p>
-        <h2 class="pt-h2 rise" data-delay="1">Same idea, different hour.</h2>
-        <!-- DRAFT FACTS, checked on 2026-12-07 against each app's own site
-             or App Store listing and press. Prices and city counts move,
-             so the table names none. Re-check before release. -->
-        <div class="resin vs-wrap rise" data-delay="2">
+        <h2 class="effort__title rise">Same idea, <em class="effort__less">different hour</em></h2>
+        <div class="vs-panel resin rise" data-delay="2">
           <table class="vs">
             <thead><tr><th scope="col"><span class="visually-hidden">App</span></th><th scope="col">When you go</th><th scope="col">Who you're with</th><th scope="col">Who plans it</th><th scope="col">What you pay</th></tr></thead>
             <tbody>
@@ -209,115 +820,181 @@
       </div>
     </section>
 
-    <section class="pt-section" id="fit" data-reveal>
+    <!-- ── where each fits ─────────────────────────────────── -->
+    <section class="facts" id="fit" data-reveal>
       <div class="shell">
-        <p class="pt-kicker rise">Fair is fair</p>
-        <h2 class="pt-h2 rise" data-delay="1">Where each one fits better.</h2>
-
-        <div class="pt-grid">
-          <div class="resin pt-card rise" data-delay="2">
-            <h3>Dinner with strangers</h3>
-            <p>If you want a planned dinner with a full table of new people, Timeleft and 222 are built for that. Book it today, sit down later in the week.</p>
-          </div>
-          <div class="resin pt-card rise" data-delay="3">
-            <h3>Travelling</h3>
-            <p>New in town for a week? Nomadtable is made for finding other travellers and making plans together.</p>
-          </div>
-          <div class="resin pt-card rise" data-delay="4">
-            <h3>Communities and big events</h3>
-            <p>For a running club, a tech meetup or a concert, Meetup, Luma and Eventbrite list what's on and who's going.</p>
-          </div>
-          <div class="resin pt-card rise" data-delay="5">
-            <h3>A free hour, right now</h3>
-            <p>If you have an hour free now and want something real to do with it, alone or with a few people nearby, that's min.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pt-section" id="faq" data-reveal>
-      <div class="shell">
-        <p class="pt-kicker rise">Straight answers</p>
-        <h2 class="pt-h2 rise" data-delay="1">Questions people ask when comparing.</h2>
-
-        <div class="pt-faq">
-          <details class="resin pt-q rise" data-delay="2">
-            <summary>What's the difference between min and Timeleft?</summary>
-            <p>Timeleft matches you with strangers for a dinner on a set day, booked ahead. min is for the free hour you have right now: a few things to do nearby that you can go to straight away, alone or with people.</p>
-          </details>
-          <details class="resin pt-q rise" data-delay="3">
-            <summary>What's the difference between min and 222?</summary>
-            <p>222 invites you to a curated group dinner or experience with strangers on a date it picks. min shows you things to do nearby right now, and you choose whether to go alone, with a friend, or with a few people who share an interest.</p>
-          </details>
-          <details class="resin pt-q rise" data-delay="4">
-            <summary>What's the difference between min and Nomadtable?</summary>
-            <p>Nomadtable helps travellers find each other and plan things together in a chat. min skips the planning: the time, place and payment come with the offer, so you tap once and go.</p>
-          </details>
-          <details class="resin pt-q rise" data-delay="5">
-            <summary>How is min different from Meetup, Luma or Eventbrite?</summary>
-            <p>Meetup, Luma and Eventbrite list events that organisers schedule, often weeks ahead, and many draw a big crowd. min is for the free hour you have right now: small, everyday things nearby, like a coffee or a museum hour, ready to go in one tap.</p>
-          </details>
-          <details class="resin pt-q rise" data-delay="6">
-            <summary>Which one should I use?</summary>
-            <p>For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, min.</p>
-          </details>
-          <details class="resin pt-q rise" data-delay="7">
-            <summary>Is min a subscription?</summary>
-            <p>No. Using min is free. When you join an activity you prepay its item, like the coffee or the museum ticket, plus a small service fee.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="pt-closer" id="join" data-reveal>
-      <div class="shell">
-        <div class="min pt-closer__min" data-min data-phase="0.6" aria-hidden="true"></div>
-        <h2 class="pt-h2 rise" data-delay="1">Free hour coming up?</h2>
-        <p class="lede rise" data-delay="2">
-          min opens for Helsinki-area students in early 2027. Join the waitlist
-          and be one of the first to swap a scroll for something real.
+        <h2 class="rise" style="max-width: 22ch">where each one fits better</h2>
+        <p class="lede section-lede rise" data-delay="1">
+          Fair is fair. Each of these does something well. Here's when to pick which.
         </p>
-        <div class="pt-hero__cta rise" data-delay="3">
-          <a class="btn btn--primary btn--lg" href="/waitlist/">
-            <span class="btn__fill" aria-hidden="true"></span>
-            <span class="btn__label">Join the waitlist</span>
-          </a>
+        <ul class="facts__grid">
+          <li class="fact resin rise" data-delay="2">
+            <b>Dinner with strangers</b>
+            <p>If you want a planned dinner with a full table of new people, Timeleft and 222 are built for that.</p>
+          </li>
+          <li class="fact resin rise" data-delay="3">
+            <b>Travelling</b>
+            <p>New in town for a week? Nomadtable is made for finding other travellers and making plans together.</p>
+          </li>
+          <li class="fact resin rise" data-delay="4">
+            <b>Communities and big events</b>
+            <p>For a running club, a tech meetup or a concert, Meetup, Luma and Eventbrite list what's on.</p>
+          </li>
+          <li class="fact resin rise" data-delay="5">
+            <b>A free hour, right now</b>
+            <p>If you have an hour free now and want something real to do with it, alone or with a few people nearby, that's min.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── questions ──────────────────────────────────────────── -->
+    <section class="faq" id="faq" data-reveal>
+      <div class="shell">
+        <div class="faq__head">
+          <div>
+            <h2 class="rise">Questions people ask when comparing</h2>
+            <p class="lede rise" data-delay="1">
+              If we've missed yours, reply to the waitlist email — a person answers it.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item resin rise" data-delay="1">
+            <summary>What's the difference between min and Timeleft?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              Timeleft matches you with strangers for a dinner on a set day, booked ahead. min is for the free hour you have right now: a few things to do nearby that you can go to straight away, alone or with people.
+            </p></div>
+          </details>
+          <details class="faq__item resin rise" data-delay="1">
+            <summary>What's the difference between min and 222?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              222 invites you to a curated group dinner or experience with strangers on a date it picks. min shows you things to do nearby right now, and you choose whether to go alone, with a friend, or with a few people who share an interest.
+            </p></div>
+          </details>
+          <details class="faq__item resin rise" data-delay="2">
+            <summary>What's the difference between min and Nomadtable?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              Nomadtable helps travellers find each other and plan things together in a chat. min skips the planning: the time, place and payment come with the offer, so you tap once and go.
+            </p></div>
+          </details>
+          <details class="faq__item resin rise" data-delay="2">
+            <summary>How is min different from Meetup, Luma or Eventbrite?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              Meetup, Luma and Eventbrite list events that organisers schedule, often weeks ahead, and many draw a big crowd. min is for the free hour you have right now: small, everyday things nearby, like a coffee or a museum hour, ready to go in one tap.
+            </p></div>
+          </details>
+          <details class="faq__item resin rise" data-delay="3">
+            <summary>Which one should I use?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, min.
+            </p></div>
+          </details>
+          <details class="faq__item resin rise" data-delay="3">
+            <summary>Is min a subscription?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              No. Using min is free. When you join an activity you prepay its item, like the coffee or the museum ticket, plus a small service fee.
+            </p></div>
+          </details>
         </div>
       </div>
     </section>
 
+    <!-- ── join ───────────────────────────────────────────────── -->
+    <section class="closer" id="closer">
+      <div class="shell" data-reveal>
+        <img class="closer__min" src="/assets/img/min-listening.png" alt=""
+             width="287" height="350" decoding="async" loading="lazy">
+        <h2 class="rise">Free hour coming up?</h2>
+        <p class="lede rise" data-delay="2">
+          min launches for students in the Helsinki area in early 2027. Join the
+          waitlist and be one of the first to swap a scroll for something real.
+        </p>
+        <div class="hero__actions rise" data-delay="3">
+          <div class="signup-block">
+            <form class="signup" data-signup novalidate>
+              <div class="signup__row">
+                <input class="signup__input" type="email" name="email" required
+                       placeholder="you@example.com" autocomplete="email" inputmode="email"
+                       aria-label="Your email">
+                <button class="btn btn--primary btn--lg" type="submit">
+                  <span class="btn__fill" aria-hidden="true"></span>
+                  <span class="btn__flash" aria-hidden="true"></span>
+                  <span class="btn__label">Join waitlist</span>
+                  <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <!-- Honeypot: hidden from humans, bots tend to fill it. Leave empty. -->
+              <input class="visually-hidden" type="text" name="website"
+                     tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="field-error" role="alert"></p>
+              <p class="status" role="status"></p>
+            </form>
+            <div class="signup__done" data-signup-done hidden>
+              <span class="signup__tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                     stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
+              </span>
+              <div>
+                <strong>You're on the list</strong>
+                <span>We'll email you the moment min opens in your neighbourhood</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
+
 </main>
 
-<footer class="footer">
+<footer class="footer footer--tight">
   <div class="footer__row">
-    <span>© 2026 min</span>
-    <span>
+    <span>© 2026 min · <a href="mailto:hello@hellomin.app">hello@hellomin.app</a></span>
+    <span class="footer__links">
+      <a href="/">Home</a> ·
       <a href="/privacy/">Privacy Policy</a> ·
-      <a href="/">About min</a> ·
-      <a href="https://www.instagram.com/hellomin.app/" target="_blank" rel="noopener">Instagram</a> ·
-      <a href="https://www.tiktok.com/@hellomin.app" target="_blank" rel="noopener">TikTok</a>
+      <a href="/waitlist/">Waitlist</a>
+      <!-- Glyphs from Simple Icons (CC0), drawn in the link colour. -->
+      <span class="footer__social">
+        <a href="https://www.instagram.com/hellomin.app/" target="_blank" rel="noopener" aria-label="min on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a href="https://www.tiktok.com/@hellomin.app" target="_blank" rel="noopener" aria-label="min on TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      </span>
     </span>
   </div>
 </footer>
 
-<header class="nav">
-  <a class="nav__brand" href="/" aria-label="min">
-    <span class="wordmark--nav" aria-hidden="true">
-      <span class="wordmark__bloom"></span>
-      <span class="wordmark__glass wordmark__glass--shadow"></span>
-      <span class="wordmark__glass"></span>
-      <span class="wordmark__min">
-        <span class="min min--nav" data-min data-phase="3.4"></span>
-      </span>
-    </span>
-  </a>
-  <nav class="nav__right">
-    <a class="nav__link" href="/">About min</a>
-    <a class="btn" href="/waitlist/"><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Join waitlist</span></a>
-  </nav>
-</header>
+<!-- The only docked chrome: a floating pill at the bottom of the viewport
+     (see .dock-cta), last in the source so the page's content comes before
+     it for keyboard and screen readers. It surfaces once the hero is behind
+     you and steps aside over the closer, which carries the same form — see
+     dock() in landing.js.
 
-<script type="module" src="/assets/js/partners.js?v=20260912a"></script>
+     It targets the hero's own field rather than /waitlist: the signup is
+     already on this page, so sending someone to a second one would cost a
+     navigation to reach a form they had just scrolled past. The href is a
+     real fragment, so it still works with JS off. -->
+<a class="dock-cta btn btn--primary" href="#hero-email">
+  <span class="btn__fill" aria-hidden="true"></span>
+  <span class="btn__flash" aria-hidden="true"></span>
+  <span class="btn__label">Join waitlist</span>
+  <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
+<script type="module" src="/assets/js/landing.js?v=20261105b"></script>
+<script type="module">
+  import { waitlistForms } from '/assets/js/waitlist-form.js?v=20260922a';
+  import { offerFlow } from '/assets/js/offer-flow.js?v=20261105a';
+  import { offerCountdowns } from '/assets/js/offer-countdown.js?v=20261105b';
+  import { minWave } from '/assets/js/min-wave.js?v=20261104a';
+  offerFlow();       // the hero's coverflow of offer cards
+  offerCountdowns(); // the cards' 'starts in mm:ss' timers tick
+  minWave();         // min in front of the cards: live eyes, reflection
+  waitlistForms();   // hero + closer, the same module /waitlist posts through
+</script>
 </body>
 </html>
