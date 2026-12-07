@@ -14,7 +14,9 @@ waitlist submissions.
 ├── pitchdeck/index.html    The public pitch deck — swipeable slides (see below)
 ├── waitlist/index.html     The scan page — a three-slide banner + one-field signup, all above the fold
 ├── ads/index.html          The ad landing page — /waitlist/ plus a required school dropdown, and the only page paid social points at (see below)
-├── privacy-policy/index.html
+├── privacy/index.html      The one privacy policy: the min app's, then the website's (waitlist, surveys, forms). Generated: never edit by hand. Run scripts/privacy-from-min.py on legal/privacy-policy.md from the min repo
+├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
+├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)
@@ -363,9 +365,9 @@ and tells you the locationless URL to print instead.
 
 Each asset type owns its own design list: posters are `unclesam`,
 `unclesam-footer`, `happy`, `trump`, `nirvana`, `wanted` and `halloween`; cards are `unclemin` and `help`.
-Posters also have `halloween-event` and `survey`, which carry `to:` because
+Posters also have `halloween-event`, `gta` and `survey`, which carry `to:` because
 the Worker sends them somewhere other than the landing page (`OUTBOUND` in the
-Worker): Instagram, and the IRL activities survey at `/survey/v2/`. They are
+Worker): Instagram for the first two, and the IRL activities survey at `/survey/v2/`. They are
 counted by location in their own table and never in a signup conversion rate.
 The survey one arrives with `?src=poster&l=&p=`, which the survey sends on, so
 the dashboard can set finished surveys against scans per place. The lists are

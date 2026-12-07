@@ -75,6 +75,7 @@
         // than the landing page (OUTBOUND in the Worker). Same URL shape, so
         // it is printed exactly like any other poster code.
         { slug: 'halloween-event', label: 'Halloween event → Instagram', to: 'instagram.com/hellomin.app' },
+        { slug: 'gta', label: 'GTA → Instagram', to: 'instagram.com/hellomin.app' },
         // `note` replaces the generic "never reaches the signup page" line.
         // The survey is our own page, so the Worker sends ?src=poster&l=&p=
         // with it and the dashboard can set finished surveys against scans.

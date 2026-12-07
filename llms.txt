@@ -18,4 +18,4 @@
 
 - [Home](https://hellomin.app/): what min is, how it works, FAQ
 - [Waitlist](https://hellomin.app/waitlist/)
-- [Privacy policy](https://hellomin.app/privacy-policy/)
+- [Privacy policy](https://hellomin.app/privacy/)
