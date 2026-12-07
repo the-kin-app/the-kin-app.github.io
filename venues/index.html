@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- NOT RELEASED YET: noindex and not in sitemap.xml or llms.txt. Public venue page from the AEO suggestions doc (min/aeo/AEO suggestions 2026-11-23.md, section 2), for searches like "how to fill quiet hours". To release: drop the robots meta, add the page to sitemap.xml and llms.txt, and link it from the homepage footer.
+<!-- NOT RELEASED YET: noindex and not in sitemap.xml or llms.txt. Public venue page from the AEO suggestions doc (min/aeo/AEO suggestions 2026-11-23.md, section 2), for venue searches like "how to get more customers" or "how to fill quiet hours". To release: drop the robots meta, add the page to sitemap.xml and llms.txt, and link it from the homepage footer.
 
      Built from the homepage (/) as of 2026-12-07: same CSS, nook hero
      with the offer cards, night room, FAQ and closer. Only the words and
@@ -12,14 +12,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>min for venues: guests in your quiet hours, prepaid | min</title>
-<meta name="description" content="min sends nearby guests to cafés, bars and museums when they have a free hour, and they prepay before they walk in. You set the offer and the hours you want filled. Helsinki, from early 2027.">
+<title>min for venues: new guests, groups and events, prepaid | min</title>
+<meta name="description" content="min brings students and groups nearby into cafés, bars and museums, at the times you choose, and boosts the events you host. Guests prepay before they walk in. People back in your place, not out the door with delivery. Helsinki, from early 2027.">
 <meta name="theme-color" content="#2F333F">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://hellomin.app/venues/">
 
-<meta property="og:title" content="min for venues: guests in your quiet hours, prepaid | min">
-<meta property="og:description" content="Quiet afternoon? min fills it with guests nearby who have already paid.">
+<meta property="og:title" content="min for venues: new guests, groups and events, prepaid | min">
+<meta property="og:description" content="More people through your door, not out of it. Students, groups and your own events, prepaid.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hellomin.app/venues/">
 <meta property="og:site_name" content="min">
@@ -39,8 +39,8 @@
       "@type": "WebPage",
       "@id": "https://hellomin.app/venues/#page",
       "url": "https://hellomin.app/venues/",
-      "name": "min for venues: guests in your quiet hours, prepaid | min",
-      "description": "min sends nearby guests to cafés, bars and museums when they have a free hour, and they prepay before they walk in. You set the offer and the hours you want filled. Helsinki, from early 2027.",
+      "name": "min for venues: new guests, groups and events, prepaid | min",
+      "description": "min brings students and groups nearby into cafés, bars and museums, at the times you choose, and boosts the events you host. Guests prepay before they walk in. People back in your place, not out the door with delivery. Helsinki, from early 2027.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://hellomin.app/#website"
@@ -58,26 +58,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Do I need to install anything?",
+          "name": "What kind of guests does min bring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Guests pay in the min app, then come in and order like anyone else. Nothing changes behind your counter."
+            "text": "People nearby with a free hour: students, friends in small groups, and people looking to meet others around something to do. Many of them wouldn't have found your place otherwise."
           }
         },
         {
           "@type": "Question",
-          "name": "What if nobody comes?",
+          "name": "Can I choose when guests come?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then you've lost nothing. min is paid when guests walk in, not before, so a quiet hour never costs you extra."
+            "text": "Yes. You pick the times you want filled, whether that's a slow weekday afternoon or a new evening you're trying to build up."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I change or pause my offer?",
+          "name": "Can I host my own events?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Your offer and your hours are yours. Tell us what you'd like to change and we'll sort it."
+            "text": "Yes. Run a quiz, a tasting, a game night or a workshop, and min puts it in front of people nearby who'd enjoy it."
           }
         },
         {
@@ -85,7 +85,15 @@
           "name": "How is this different from Wolt or ResQ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Delivery apps send your food out the door, and leftover apps sell what's left at a discount. min sends people in: they sit down, stay a while and enjoy your place the way it's meant to be enjoyed."
+            "text": "Delivery apps send your food out the door, and leftover apps sell what's left at a discount. min brings people in: they sit down, stay a while and get to know your place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Guests pay in the min app, then come in and order like anyone else. Nothing changes behind your counter."
           }
         },
         {
@@ -471,6 +479,9 @@
 
   /* links in the night room's small print read as ink, not browser blue */
   .night .closer .fineprint a, .faq__head .lede a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  /* four cards: two by two, not three and one */
+  #how .facts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 720px) { #how .facts__grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
@@ -621,11 +632,11 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
       </div>
 
       <h1 class="rise" data-delay="2">
-        <span class="hero__line cry-soft">quiet afternoon?</span>
-        <span class="hero__line cry-soft">empty tables?</span>
-        <span class="hero__line hero__line--lit">let min fill them.</span>
+        <span class="hero__line cry-soft">more people</span>
+        <span class="hero__line cry-soft">through your door,</span>
+        <span class="hero__line hero__line--lit">not out of it.</span>
       </h1>
-      <p class="lede cry-sub rise" data-delay="3">Guests nearby, <i>prepaid</i>, in the hours you choose.</p>
+      <p class="lede cry-sub rise" data-delay="3">Students and groups nearby, <i>prepaid</i>, when you want them.</p>
       <div class="hero__actions">
         <div class="signup-block rise" data-delay="4">
           <a class="btn btn--primary btn--lg" href="#closer">
@@ -743,18 +754,46 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
       <span class="night__fog night__fog--2"></span>
     </div>
 
-    <!-- ── how it works ─────────────────────────────────────── -->
-    <section class="effort" id="how" data-reveal>
+    <!-- ── what min brings ──────────────────────────────────── -->
+    <section class="facts" id="how" data-reveal>
       <div class="shell">
-        <h2 class="effort__title rise">Your <em class="effort__less">quiet hours</em>, filled with people nearby</h2>
+        <h2 class="rise" style="max-width: 22ch">what min brings <span class="facts__scare">through your door</span></h2>
+        <p class="lede section-lede rise" data-delay="1">
+          Not a deal app, not a delivery app. Real people, in your place, when you want them.
+        </p>
+        <ul class="facts__grid">
+          <li class="fact resin rise" data-delay="2">
+            <b>A new crowd</b>
+            <p>Students and groups nearby who are looking for something to do, and may never have walked past your door.</p>
+          </li>
+          <li class="fact resin rise" data-delay="3">
+            <b>At the times you choose</b>
+            <p>Fill a slow afternoon, build up a new evening, or keep a regular night busy. You decide when.</p>
+          </li>
+          <li class="fact resin rise" data-delay="4">
+            <b>Your own events, boosted</b>
+            <p>Host a quiz, a tasting or a game night, and min puts it in front of people nearby who'd love it.</p>
+          </li>
+          <li class="fact resin rise" data-delay="5">
+            <b>People back in your place</b>
+            <p>Delivery sends your food out the door. min brings people in to sit down, stay a while and come back.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── how it works ─────────────────────────────────────── -->
+    <section class="effort" id="steps" data-reveal>
+      <div class="shell">
+        <h2 class="effort__title rise">Three steps, and you <em class="effort__less">set the first</em></h2>
           <ul class="effort__wins">
             <li class="rise" data-delay="1">
-              <b>You pick the hours and the offer</b>
-              <span>Coffee and pulla on weekday afternoons, a board game table on a slow Tuesday. The hours you wish were busier.</span>
+              <b>Set your offer or event</b>
+              <span>A coffee and pulla, a table for a board game night, a tasting you're hosting. You choose what and when.</span>
             </li>
             <li class="rise" data-delay="2">
               <b>min shows it to people nearby</b>
-              <span>People close by who are free right now see your offer, alone or as a small group who share an interest.</span>
+              <span>People close by who are free and into that kind of thing see it, alone or as a small group.</span>
             </li>
             <li class="rise" data-delay="3">
               <b>They prepay and walk in</b>
@@ -762,30 +801,6 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
             </li>
           </ul>
         <p class="effort__go rise" data-delay="4">All that's left is to put the kettle on.</p>
-      </div>
-    </section>
-
-    <!-- ── why ──────────────────────────────────────────────── -->
-    <section class="facts" id="why" data-reveal>
-      <div class="shell">
-        <h2 class="rise" style="max-width: 22ch">made for the hours you'd otherwise lose</h2>
-        <p class="lede section-lede rise" data-delay="1">
-          Not a deal app, not a delivery app. Real guests, at your tables, when you want them.
-        </p>
-        <ul class="facts__grid">
-          <li class="fact resin rise" data-delay="2">
-            <b>Already paid</b>
-            <p>Guests from min have paid before they walk in, so they actually show up.</p>
-          </li>
-          <li class="fact resin rise" data-delay="3">
-            <b>Your offer, your way</b>
-            <p>You decide what to offer and when. No race to the bottom on price.</p>
-          </li>
-          <li class="fact resin rise" data-delay="4">
-            <b>Your neighbours</b>
-            <p>min suggests things close by, so the guests it sends live, study and work around you.</p>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -814,27 +829,33 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
 
         <div class="faq__list">
           <details class="faq__item resin rise" data-delay="1">
-            <summary>Do I need to install anything?<i aria-hidden="true"></i></summary>
+            <summary>What kind of guests does min bring?<i aria-hidden="true"></i></summary>
             <div class="faq__answer"><p>
-              No. Guests pay in the min app, then come in and order like anyone else. Nothing changes behind your counter.
+              People nearby with a free hour: students, friends in small groups, and people looking to meet others around something to do. Many of them wouldn't have found your place otherwise.
             </p></div>
           </details>
           <details class="faq__item resin rise" data-delay="1">
-            <summary>What if nobody comes?<i aria-hidden="true"></i></summary>
+            <summary>Can I choose when guests come?<i aria-hidden="true"></i></summary>
             <div class="faq__answer"><p>
-              Then you've lost nothing. min is paid when guests walk in, not before, so a quiet hour never costs you extra.
+              Yes. You pick the times you want filled, whether that's a slow weekday afternoon or a new evening you're trying to build up.
             </p></div>
           </details>
           <details class="faq__item resin rise" data-delay="2">
-            <summary>Can I change or pause my offer?<i aria-hidden="true"></i></summary>
+            <summary>Can I host my own events?<i aria-hidden="true"></i></summary>
             <div class="faq__answer"><p>
-              Yes. Your offer and your hours are yours. Tell us what you'd like to change and we'll sort it.
+              Yes. Run a quiz, a tasting, a game night or a workshop, and min puts it in front of people nearby who'd enjoy it.
             </p></div>
           </details>
           <details class="faq__item resin rise" data-delay="2">
             <summary>How is this different from Wolt or ResQ?<i aria-hidden="true"></i></summary>
             <div class="faq__answer"><p>
-              Delivery apps send your food out the door, and leftover apps sell what's left at a discount. min sends people in: they sit down, stay a while and enjoy your place the way it's meant to be enjoyed.
+              Delivery apps send your food out the door, and leftover apps sell what's left at a discount. min brings people in: they sit down, stay a while and get to know your place.
+            </p></div>
+          </details>
+          <details class="faq__item resin rise" data-delay="3">
+            <summary>Do I need to install anything?<i aria-hidden="true"></i></summary>
+            <div class="faq__answer"><p>
+              No. Guests pay in the min app, then come in and order like anyone else. Nothing changes behind your counter.
             </p></div>
           </details>
           <details class="faq__item resin rise" data-delay="3">
@@ -852,9 +873,9 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
       <div class="shell" data-reveal>
         <img class="closer__min" src="/assets/img/min-listening.png" alt=""
              width="287" height="350" decoding="async" loading="lazy">
-        <h2 class="rise">Have hours you'd like filled?</h2>
+        <h2 class="rise">Want to be one of the first places?</h2>
         <p class="lede rise" data-delay="2">
-          Tell us where you are and when you're quiet. If you're in the Helsinki area
+          Tell us where you are and what you'd like to fill or host. If you're in the Helsinki area
           we'll come by, buy something, and talk it through in person.
         </p>
         <div class="hero__actions rise" data-delay="3">

@@ -18,7 +18,7 @@ waitlist submissions.
 ├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
 ├── helsinki/index.html     Helsinki city page (draft, noindex): a copy of the homepage with Helsinki words. Rebuild it from / when the homepage changes. Release steps in its top comment
-├── venues/index.html       Public venue page (draft, noindex): built from the homepage, guests in quiet hours, prepaid
+├── venues/index.html       Public venue page (draft, noindex): built from the homepage. New crowd, your timing, your own events, people back in the room
 ├── compare/index.html      min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite (draft, noindex), built from the homepage: publish after the beta starts, re-check the other rows first
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
