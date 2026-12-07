@@ -17,8 +17,8 @@ waitlist submissions.
 ├── privacy/index.html      The one privacy policy: the min app's, then the website's (waitlist, surveys, forms). Generated: never edit by hand. Run scripts/privacy-from-min.py on legal/privacy-policy.md from the min repo
 ├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
-├── helsinki/index.html     Helsinki city page (draft, noindex): a copy of the homepage with Helsinki words. Rebuild it from / when the homepage changes. Release steps in its top comment
-├── venues/index.html       Public venue page (draft, noindex): built from the homepage. New crowd, your timing, your own events, people back in the room
+├── helsinki/index.html     Helsinki city page (draft, noindex): a copy of the homepage with Helsinki words, made by scripts/build-helsinki.py: rerun it when the homepage changes. Release steps in its top comment
+├── venues/index.html       Public venue page (draft, noindex): made from the homepage by scripts/build-venues-compare.py. New crowd, your timing, your own events, people back in the room
 ├── compare/index.html      min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite (draft, noindex), built from the homepage: publish after the beta starts, re-check the other rows first
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
