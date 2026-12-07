@@ -19,3 +19,8 @@
 - [Home](https://hellomin.app/): what min is, how it works, FAQ
 - [Waitlist](https://hellomin.app/waitlist/)
 - [Privacy policy](https://hellomin.app/privacy/)
+
+## Machine-readable
+
+- [Full description](https://hellomin.app/llms-full.txt): everything above plus the full FAQ, in one file
+- [Brand facts (JSON-LD)](https://hellomin.app/.well-known/brand-facts.json): the same facts as structured data
