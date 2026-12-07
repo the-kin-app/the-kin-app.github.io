@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- NOT RELEASED YET: noindex and not in sitemap.xml or llms.txt until the pricing story is settled (see DRAFT PRICING below). Public venue page from the AEO suggestions doc (min/aeo/AEO suggestions 2026-11-23.md, section 2), for searches like "how to fill quiet hours". To release: drop the robots meta, add the page to sitemap.xml and llms.txt, and link it from the homepage footer.
+
+     Built on the /partners/ page (same CSS, same JS, same floating
+     scene). The FAQPage JSON-LD in <head> is word for word the visible
+     FAQ: change both together. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>min for venues: guests in your quiet hours, prepaid | min</title>
+<meta name="description" content="min sends nearby guests to cafés, bars and museums when they have a free hour, and they prepay before they walk in. You set the offer and the hours you want filled. Helsinki, from early 2027.">
+<meta name="theme-color" content="#2A2320">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://hellomin.app/venues/">
+
+<meta property="og:title" content="min for venues">
+<meta property="og:description" content="Guests in your quiet hours, prepaid. You set the offer and the hours you want filled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hellomin.app/venues/">
+<meta property="og:site_name" content="min">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://hellomin.app/assets/img/og-min-waving.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="min: a softly glowing pebble with two lit eyes, waving hello in dusk light.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hellomin.app/assets/img/og-min-waving.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://hellomin.app/venues/#page",
+      "url": "https://hellomin.app/venues/",
+      "name": "min for venues: guests in your quiet hours, prepaid | min",
+      "description": "min sends nearby guests to cafés, bars and museums when they have a free hour, and they prepay before they walk in. You set the offer and the hours you want filled. Helsinki, from early 2027.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://hellomin.app/#website"
+      },
+      "about": {
+        "@id": "https://hellomin.app/#app"
+      },
+      "publisher": {
+        "@id": "https://hellomin.app/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hellomin.app/venues/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Guests prepay in the min app before they walk in, so there's nothing to add to your till and no booking system to learn. They order like anyone else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if nobody comes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then it costs you nothing. You only pay when a guest who prepaid walks in, so a quiet afternoon stays exactly as quiet as it was, with no fee on top."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pause it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tell us and your offer stops showing. Change the hours or the offer whenever you like, too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from Wolt or ResQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wolt delivers your food to someone's door and ResQ sells leftovers at a discount. With min the guest comes in, sits down and pays for the item they chose, at the price you set. No delivery, no leftover food."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does it start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "min opens for Helsinki-area students in early 2027. We're choosing the first venues now."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/assets/img/min-character/floating-min-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<link rel="stylesheet" href="/assets/css/partners.css?v=20260912a">
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+</script>
+<script>document.documentElement.classList.add('reveal-armed');</script>
+</head>
+<body class="pt">
+
+<div class="env" aria-hidden="true">
+  <span class="fog fog--1"></span>
+  <span class="fog fog--2"></span>
+  <span class="fog fog--3"></span>
+</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+
+  <section class="pt-hero" data-reveal>
+    <div class="shell">
+      <h1 class="visually-hidden">min for venues</h1>
+
+      <div class="wordmark--hero" role="img" aria-label="min">
+        <span class="wordmark__bloom" aria-hidden="true"></span>
+        <span class="wordmark__glass wordmark__glass--shadow" aria-hidden="true"></span>
+        <span class="wordmark__glass" aria-hidden="true"></span>
+        <span class="wordmark__dot" aria-hidden="true"></span>
+        <div class="wordmark__min" aria-hidden="true">
+          <div class="min min--hero" data-min data-phase="1.9"></div>
+        </div>
+      </div>
+
+      <div class="pt-eyebrow rise" data-delay="1">For venues</div>
+
+      <h2 class="rise" data-delay="2">Guests in your quiet hours, prepaid.</h2>
+
+      <p class="lede rise" data-delay="3">
+        min sends nearby guests to cafés, bars and museums when they have a free hour, and they prepay before they walk in. You set the offer and the hours you want filled.
+      </p>
+
+      <div class="pt-hero__cta rise" data-delay="4">
+        <a class="btn btn--primary btn--lg" href="#talk">
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span class="btn__label">Fill your quiet hours</span>
+        </a>
+      </div>
+
+      <p class="fineprint rise" data-delay="5">
+        Helsinki. Early beta in early 2027. Nothing to install, no exclusivity.
+      </p>
+    </div>
+  </section>
+
+  <div class="pt-body">
+
+    <section class="pt-section" id="how" data-reveal>
+      <div class="shell">
+        <p class="pt-kicker rise">How it works</p>
+        <h2 class="pt-h2 rise" data-delay="1">Three steps, and you set two of them.</h2>
+
+        <ol class="pt-steps">
+          <li class="resin pt-step rise" data-delay="2">
+            <span class="pt-step__n" aria-hidden="true">1</span>
+            <h3>You pick your quiet hours and an offer</h3>
+            <p>Like coffee and pulla on weekday afternoons. The hours you already wish were busier, not your Friday night.</p>
+          </li>
+          <li class="resin pt-step rise" data-delay="3">
+            <span class="pt-step__n" aria-hidden="true">2</span>
+            <h3>min shows it to people nearby</h3>
+            <p>People close by who are free right now see your offer, alone or as a small group around a shared interest.</p>
+          </li>
+          <li class="resin pt-step rise" data-delay="4">
+            <span class="pt-step__n" aria-hidden="true">3</span>
+            <h3>They prepay and walk over</h3>
+            <p>They pay in the app before they arrive, then come in. You see how many came, and when.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pt-section" id="why" data-reveal>
+      <div class="shell">
+        <p class="pt-kicker rise">Why it fits a venue</p>
+        <h2 class="pt-h2 rise" data-delay="1">Guests in the hours you&rsquo;d otherwise lose.</h2>
+
+        <div class="pt-grid">
+          <div class="resin pt-card rise" data-delay="2">
+            <h3>Already paid</h3>
+            <p>Every guest min sends has prepaid before they walk in. No no-shows on a booked table, no chasing.</p>
+          </div>
+          <div class="resin pt-card rise" data-delay="3">
+            <h3>Your offer, your price</h3>
+            <p>You decide what to offer and what it costs. min doesn't ask you to discount anything.</p>
+          </div>
+          <div class="resin pt-card rise" data-delay="4">
+            <h3>Nearby, by design</h3>
+            <p>min only shows offers to people within a short walk, so the guests it sends are your neighbours.</p>
+          </div>
+          <div class="resin pt-card rise" data-delay="5">
+            <h3>Nothing to run</h3>
+            <p>No app on your till, no staff training, no reserved table. They come in and order like anyone else.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT PRICING. /partners/ still says "no fee" for the beta. The AEO
+         doc's story is "15% of the prepaid item, only when the guest walks
+         in; the first offers at each new partner are on min". This block
+         reconciles the two as free-through-beta-then-15%. Pick one story
+         before this page loses its noindex. -->
+    <section class="pt-section" id="cost" data-reveal>
+      <div class="shell">
+        <div class="resin pt-plain rise">
+          <p class="pt-kicker">What it costs</p>
+          <h2 class="pt-h2">15% of the prepaid item, only when the guest walks in.</h2>
+          <p>No monthly fee, no setup cost, no exclusivity. If nobody comes,
+            you pay nothing. The first offers at each new venue are on min,
+            and the early beta in Helsinki is free.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section" id="faq" data-reveal>
+      <div class="shell">
+        <p class="pt-kicker rise">Straight answers</p>
+        <h2 class="pt-h2 rise" data-delay="1">Questions venues ask first.</h2>
+
+        <div class="pt-faq">
+          <details class="resin pt-q rise" data-delay="2">
+            <summary>Do I need to install anything?</summary>
+            <p>No. Guests prepay in the min app before they walk in, so there's nothing to add to your till and no booking system to learn. They order like anyone else.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="3">
+            <summary>What if nobody comes?</summary>
+            <p>Then it costs you nothing. You only pay when a guest who prepaid walks in, so a quiet afternoon stays exactly as quiet as it was, with no fee on top.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="4">
+            <summary>Can I pause it?</summary>
+            <p>Yes. Tell us and your offer stops showing. Change the hours or the offer whenever you like, too.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="5">
+            <summary>How is this different from Wolt or ResQ?</summary>
+            <p>Wolt delivers your food to someone's door and ResQ sells leftovers at a discount. With min the guest comes in, sits down and pays for the item they chose, at the price you set. No delivery, no leftover food.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="6">
+            <summary>When does it start?</summary>
+            <p>min opens for Helsinki-area students in early 2027. We're choosing the first venues now.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-closer" id="talk" data-reveal>
+      <div class="shell">
+        <div class="min pt-closer__min" data-min data-phase="0.6" aria-hidden="true"></div>
+        <h2 class="pt-h2 rise" data-delay="1">Have hours you&rsquo;d like filled?</h2>
+        <p class="lede rise" data-delay="2">
+          Tell us where you are and when you&rsquo;re quiet. If you&rsquo;re in
+          the Helsinki area we&rsquo;ll come by, buy something, and talk it
+          through in person.
+        </p>
+        <div class="pt-hero__cta rise" data-delay="3">
+          <a class="btn btn--primary btn--lg" href="mailto:hello@hellomin.app?subject=min%20for%20venues&body=Our%20place%3A%0AWhere%20we%20are%3A%0AWhen%20we%27re%20quiet%3A%0A">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="btn__label">hello@hellomin.app</span>
+          </a>
+        </div>
+        <p class="fineprint rise" data-delay="4">
+          Or answer <a href="/business/">a few questions about your place</a>.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__row">
+    <span>© 2026 min</span>
+    <span>
+      <a href="/privacy/">Privacy Policy</a> ·
+      <a href="/">About min</a> ·
+      <a href="https://www.instagram.com/hellomin.app/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://www.tiktok.com/@hellomin.app" target="_blank" rel="noopener">TikTok</a>
+    </span>
+  </div>
+</footer>
+
+<header class="nav">
+  <a class="nav__brand" href="/" aria-label="min">
+    <span class="wordmark--nav" aria-hidden="true">
+      <span class="wordmark__bloom"></span>
+      <span class="wordmark__glass wordmark__glass--shadow"></span>
+      <span class="wordmark__glass"></span>
+      <span class="wordmark__min">
+        <span class="min min--nav" data-min data-phase="3.4"></span>
+      </span>
+    </span>
+  </a>
+  <nav class="nav__right">
+    <a class="nav__link" href="/">About min</a>
+    <a class="btn" href="#talk"><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Talk to us</span></a>
+  </nav>
+</header>
+
+<script type="module" src="/assets/js/partners.js?v=20260912a"></script>
+</body>
+</html>

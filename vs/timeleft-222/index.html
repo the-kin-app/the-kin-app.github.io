@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- NOT RELEASED YET: noindex and not in sitemap.xml or llms.txt. Comparison page from the AEO suggestions doc (min/aeo/AEO suggestions 2026-11-23.md, section 3): publish after the beta starts, so min's side of the table is live, not planned, and re-check the competitor facts first. To release: drop the robots meta, add the page to sitemap.xml and llms.txt, and link it from the homepage footer.
+
+     Built on the /partners/ page (same CSS, same JS, same floating
+     scene). The FAQPage JSON-LD in <head> is word for word the visible
+     FAQ: change both together. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>min vs Timeleft and 222: today vs next week | min</title>
+<meta name="description" content="Timeleft and 222 match you with strangers for a dinner or meetup on a set day, usually days ahead. min is for the free hour you have right now, alone or with people. An honest side-by-side.">
+<meta name="theme-color" content="#2A2320">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://hellomin.app/vs/timeleft-222/">
+
+<meta property="og:title" content="min vs Timeleft and 222">
+<meta property="og:description" content="Today vs next week: an honest side-by-side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hellomin.app/vs/timeleft-222/">
+<meta property="og:site_name" content="min">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://hellomin.app/assets/img/og-min-waving.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="min: a softly glowing pebble with two lit eyes, waving hello in dusk light.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hellomin.app/assets/img/og-min-waving.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://hellomin.app/vs/timeleft-222/#page",
+      "url": "https://hellomin.app/vs/timeleft-222/",
+      "name": "min vs Timeleft and 222: today vs next week | min",
+      "description": "Timeleft and 222 match you with strangers for a dinner or meetup on a set day, usually days ahead. min is for the free hour you have right now, alone or with people. An honest side-by-side.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://hellomin.app/#website"
+      },
+      "about": {
+        "@id": "https://hellomin.app/#app"
+      },
+      "publisher": {
+        "@id": "https://hellomin.app/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hellomin.app/vs/timeleft-222/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What's the difference between min and Timeleft?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Timeleft matches you with five strangers for a dinner on a set day, usually days ahead. min is for the free hour you have right now: a few things to do nearby that you can go to straight away, alone or with people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between min and 222?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "222 invites you to a curated group dinner or experience with strangers on a date it picks. min shows you things to do nearby right now, and you choose whether to go alone, with a friend, or with a few people who share an interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which one should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you want a planned dinner with a full table of strangers, Timeleft is built for that. If you want someone else to curate an evening, try 222. If you have a free hour now and want something real to do, use min."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is min a subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Using min is free. When you join an activity you prepay its item, like the coffee or the museum ticket, plus a small service fee."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/assets/img/min-character/floating-min-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<link rel="stylesheet" href="/assets/css/partners.css?v=20260912a">
+<style>
+  /* The comparison table: the only thing this page adds to partners.css. */
+  .vs-wrap { padding: var(--space-4, 16px); overflow-x: auto; }
+  .vs { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; color: var(--ink-primary); }
+  .vs th, .vs td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid rgba(15, 13, 20, 0.08); }
+  .vs thead th { font-weight: 700; }
+  .vs tbody th { font-weight: 600; color: var(--ink-secondary); white-space: nowrap; }
+  .vs td:nth-child(2) { font-weight: 600; color: var(--ink-on-resin); }
+  .vs tr:last-child th, .vs tr:last-child td { border-bottom: 0; }
+  @media (max-width: 640px) {
+    .vs, .vs tbody, .vs tr, .vs th, .vs td { display: block; }
+    .vs thead { display: none; }
+    .vs tr { padding: 10px 0; border-bottom: 1px solid rgba(15, 13, 20, 0.08); }
+    .vs tbody th, .vs td { border: 0; padding: 4px 0; white-space: normal; }
+    .vs td::before { font-weight: 700; color: var(--ink-primary); }
+    .vs td:nth-child(2)::before { content: "min: "; }
+    .vs td:nth-child(3)::before { content: "Timeleft: "; }
+    .vs td:nth-child(4)::before { content: "222: "; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+</script>
+<script>document.documentElement.classList.add('reveal-armed');</script>
+</head>
+<body class="pt">
+
+<div class="env" aria-hidden="true">
+  <span class="fog fog--1"></span>
+  <span class="fog fog--2"></span>
+  <span class="fog fog--3"></span>
+</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+
+  <section class="pt-hero" data-reveal>
+    <div class="shell">
+      <h1 class="visually-hidden">min vs Timeleft and 222</h1>
+
+      <div class="wordmark--hero" role="img" aria-label="min">
+        <span class="wordmark__bloom" aria-hidden="true"></span>
+        <span class="wordmark__glass wordmark__glass--shadow" aria-hidden="true"></span>
+        <span class="wordmark__glass" aria-hidden="true"></span>
+        <span class="wordmark__dot" aria-hidden="true"></span>
+        <div class="wordmark__min" aria-hidden="true">
+          <div class="min min--hero" data-min data-phase="1.9"></div>
+        </div>
+      </div>
+
+      <div class="pt-eyebrow rise" data-delay="1">min vs Timeleft and 222</div>
+
+      <h2 class="rise" data-delay="2">Today vs next week.</h2>
+
+      <p class="lede rise" data-delay="3">
+        Timeleft and 222 match you with strangers for a dinner or meetup on a set day, usually days ahead. min is for the free hour you have right now, alone or with people.
+      </p>
+
+      <div class="pt-hero__cta rise" data-delay="4">
+        <a class="btn btn--primary btn--lg" href="#table">
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span class="btn__label">See the side-by-side</span>
+        </a>
+      </div>
+
+      <p class="fineprint rise" data-delay="5">
+        min launches for Helsinki-area students in early 2027.
+      </p>
+    </div>
+  </section>
+
+  <div class="pt-body">
+
+    <section class="pt-section" id="table" data-reveal>
+      <div class="shell">
+        <p class="pt-kicker rise">Side by side</p>
+        <h2 class="pt-h2 rise" data-delay="1">Same idea, different hour.</h2>
+        <!-- DRAFT FACTS, checked on 2026-12-07 against Timeleft's own site
+             and App Store listing and press about 222 (TechCrunch, Fast
+             Company, Fortune 2026-11-22). Their prices and city counts move;
+             the table names no numbers on purpose. Re-check before release. -->
+        <div class="resin vs-wrap rise" data-delay="2">
+          <table class="vs">
+            <thead><tr><th scope="col"><span class="visually-hidden">Compared</span></th><th scope="col">min</th><th scope="col">Timeleft</th><th scope="col">222</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">When you go</th><td>The same hour you open the app</td><td>A set day, usually days ahead</td><td>A date you're invited to, usually days ahead</td></tr>
+              <tr><th scope="row">Group size</th><td>Just you, a friend, or a few people nearby</td><td>A table of six strangers</td><td>A small group of strangers</td></tr>
+              <tr><th scope="row">Solo option</th><td>Yes: solo activities start straight away</td><td>No, it's a group dinner</td><td>No, it's a group experience</td></tr>
+              <tr><th scope="row">What you do</th><td>A coffee, a board game night, a museum hour, a bouldering drop-in</td><td>Dinner, sometimes drinks after</td><td>Dinners and curated experiences</td></tr>
+              <tr><th scope="row">Where it is</th><td>Venue shown before you tap</td><td>Restaurant revealed on the day</td><td>Venue shared when you're selected</td></tr>
+              <tr><th scope="row">What you pay</th><td>The item (a coffee, a ticket) plus a small fee; no subscription</td><td>A ticket or a membership, plus your own food and drinks</td><td>A per-event fee or a membership</td></tr>
+              <tr><th scope="row">Where it runs</th><td>Helsinki first, from early 2027</td><td>Hundreds of cities worldwide</td><td>A growing list of cities, mostly in North America</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section" id="fit" data-reveal>
+      <div class="shell">
+        <p class="pt-kicker rise">Fair is fair</p>
+        <h2 class="pt-h2 rise" data-delay="1">Where each one fits better.</h2>
+
+        <div class="pt-grid">
+          <div class="resin pt-card rise" data-delay="2">
+            <h3>Timeleft</h3>
+            <p>If you want a planned dinner with a full table of strangers, Timeleft is built for that. Book it on Monday, sit down on Wednesday.</p>
+          </div>
+          <div class="resin pt-card rise" data-delay="3">
+            <h3>222</h3>
+            <p>If you'd rather someone else picked the evening and the people, 222 curates group dinners and experiences for you.</p>
+          </div>
+          <div class="resin pt-card rise" data-delay="4">
+            <h3>min</h3>
+            <p>If you have a free hour right now and want something real to do with it, alone or with a few people nearby, that's min.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-section" id="faq" data-reveal>
+      <div class="shell">
+        <p class="pt-kicker rise">Straight answers</p>
+        <h2 class="pt-h2 rise" data-delay="1">Questions people ask when comparing.</h2>
+
+        <div class="pt-faq">
+          <details class="resin pt-q rise" data-delay="2">
+            <summary>What's the difference between min and Timeleft?</summary>
+            <p>Timeleft matches you with five strangers for a dinner on a set day, usually days ahead. min is for the free hour you have right now: a few things to do nearby that you can go to straight away, alone or with people.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="3">
+            <summary>What's the difference between min and 222?</summary>
+            <p>222 invites you to a curated group dinner or experience with strangers on a date it picks. min shows you things to do nearby right now, and you choose whether to go alone, with a friend, or with a few people who share an interest.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="4">
+            <summary>Which one should I use?</summary>
+            <p>If you want a planned dinner with a full table of strangers, Timeleft is built for that. If you want someone else to curate an evening, try 222. If you have a free hour now and want something real to do, use min.</p>
+          </details>
+          <details class="resin pt-q rise" data-delay="5">
+            <summary>Is min a subscription?</summary>
+            <p>No. Using min is free. When you join an activity you prepay its item, like the coffee or the museum ticket, plus a small service fee.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-closer" id="join" data-reveal>
+      <div class="shell">
+        <div class="min pt-closer__min" data-min data-phase="0.6" aria-hidden="true"></div>
+        <h2 class="pt-h2 rise" data-delay="1">Free hour coming up?</h2>
+        <p class="lede rise" data-delay="2">
+          min opens for Helsinki-area students in early 2027. Join the waitlist
+          and be one of the first to swap a scroll for something real.
+        </p>
+        <div class="pt-hero__cta rise" data-delay="3">
+          <a class="btn btn--primary btn--lg" href="/waitlist/">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="btn__label">Join the waitlist</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__row">
+    <span>© 2026 min</span>
+    <span>
+      <a href="/privacy/">Privacy Policy</a> ·
+      <a href="/">About min</a> ·
+      <a href="https://www.instagram.com/hellomin.app/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://www.tiktok.com/@hellomin.app" target="_blank" rel="noopener">TikTok</a>
+    </span>
+  </div>
+</footer>
+
+<header class="nav">
+  <a class="nav__brand" href="/" aria-label="min">
+    <span class="wordmark--nav" aria-hidden="true">
+      <span class="wordmark__bloom"></span>
+      <span class="wordmark__glass wordmark__glass--shadow"></span>
+      <span class="wordmark__glass"></span>
+      <span class="wordmark__min">
+        <span class="min min--nav" data-min data-phase="3.4"></span>
+      </span>
+    </span>
+  </a>
+  <nav class="nav__right">
+    <a class="nav__link" href="/">About min</a>
+    <a class="btn" href="/waitlist/"><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Join waitlist</span></a>
+  </nav>
+</header>
+
+<script type="module" src="/assets/js/partners.js?v=20260912a"></script>
+</body>
+</html>

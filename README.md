@@ -17,6 +17,9 @@ waitlist submissions.
 ├── privacy/index.html      The one privacy policy: the min app's, then the website's (waitlist, surveys, forms). Generated: never edit by hand. Run scripts/privacy-from-min.py on legal/privacy-policy.md from the min repo
 ├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
+├── helsinki/index.html     Helsinki city page (draft, noindex): the homepage's old layout with the "things to do nearby" copy. Release steps in its top comment
+├── venues/index.html       Public venue page (draft, noindex): guests in quiet hours, prepaid. Pricing still to settle against /partners/
+├── vs/timeleft-222/index.html  min vs Timeleft and 222 (draft, noindex): publish after the beta starts, re-check competitor facts first
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)
