@@ -17,12 +17,12 @@ waitlist submissions.
 ├── privacy/index.html      The one privacy policy: the min app's, then the website's (waitlist, surveys, forms). Generated: never edit by hand. Run scripts/privacy-from-min.py on legal/privacy-policy.md from the min repo
 ├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
+├── qr/index.html           QR code that links to the waitlist
 ├── llms.txt                min in brief, for AI assistants (llmstxt.org format). Keep in step with the homepage FAQ
 ├── llms-full.txt           The full description + every FAQ answer in one file, for AI assistants
 ├── .well-known/brand-facts.json  The same facts as schema.org JSON-LD, linked from the homepage <head>
 ├── _config.yml             Only there so GitHub Pages' Jekyll publishes .well-known/ (it skips dot-folders)
 ├── scripts/indexnow.sh     Ping Bing and other IndexNow engines after a change is live
-├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)
 ├── qrgenerator/index.html  QR workbench — makes the poster tracking codes (see below)
