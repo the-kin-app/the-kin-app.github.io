@@ -507,6 +507,7 @@ for g in GUIDES:
         <h2 class="rise" data-delay="1">More <em>Helsinki guides</em></h2>
       </div>
       <div class="st-related rise" data-delay="2">{related}<a href="/helsinki/guides/">All guides →</a></div>
+      <p class="lede rise" data-delay="3" style="margin-top: 28px">Looking for an app to meet people in Helsinki? <a href="/compare/">See how min, Timeleft, 222, Meetup and others compare</a>, or read <a href="/irl-social-apps/">what an IRL social app is</a>.</p>
     </div>
   </section>
 '''

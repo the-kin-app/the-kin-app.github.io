@@ -128,10 +128,8 @@ sub(r'(<h2 class="rise">min starts in Helsinki</h2>\n        <p class="lede rise
           swap a scroll for something real.''' + m.group(2))
 
 # footer: a way back to the homepage
-rep('''      <a href="/privacy/">Privacy Policy</a> ·
-      <a href="/waitlist/">Waitlist</a>''', '''      <a href="/">Home</a> ·
-      <a href="/privacy/">Privacy Policy</a> ·
-      <a href="/waitlist/">Waitlist</a>''')
+rep('''      <a href="/helsinki/guides/">Helsinki guides</a> ·''', '''      <a href="/">Home</a> ·
+      <a href="/helsinki/guides/">Helsinki guides</a> ·''')
 
 open(f"{root}/helsinki/index.html", "w").write(s)
 print("ok")
