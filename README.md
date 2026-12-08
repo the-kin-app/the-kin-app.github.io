@@ -19,7 +19,7 @@ waitlist submissions.
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
 ├── helsinki/index.html     Helsinki city page (draft, noindex): a copy of the homepage with Helsinki words, made by scripts/build-helsinki.py: rerun it when the homepage changes. Release steps in its top comment
 ├── venues/index.html       Public venue page (draft, noindex): made from the homepage by scripts/build-venues-compare.py. New crowd, your timing, your own events, people back in the room
-├── compare/index.html      min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite (draft, noindex), built from the homepage: publish after the beta starts, re-check the other rows first
+├── compare/index.html      Meeting people in Helsinki: min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite (draft, noindex), built from the homepage: publish after the beta starts, re-check the other rows first
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)

@@ -14,7 +14,7 @@ def esc(t): return H.escape(t, quote=False)
 
 def build(*, path, comment, title, desc, og_desc, h1, sub, actions, fineprint,
           sections, faq, faq_h2, closer_h2, closer_lede, closer_actions, closer_fine,
-          dock, scripts, extra_css="", graph_extra=(), faq_lede=None):
+          dock, scripts, extra_css="", graph_extra=(), faq_lede=None, hero_cards=True):
     s = HOME
     def rep(old, new, count=1):
         nonlocal s
@@ -64,6 +64,8 @@ def build(*, path, comment, title, desc, og_desc, h1, sub, actions, fineprint,
          + f'\n      </h1>\n      <p class="lede cry-sub rise" data-delay="3">{sub}</p>')
     if actions is not None:
         sub_(r'      <!-- The signup itself.*?(\n      <p class="fineprint)', lambda m: actions + m.group(1))
+    if not hero_cards:
+        sub_(r"\n      <!-- min's live offers.*?<div class=\"wmin min-wave\"[^>]*></div>\n      </div>\n", "\n")
     sub_(r'<p class="fineprint rise" data-delay="5">.*?</p>', lambda m: f'<p class="fineprint rise" data-delay="5">{fineprint}</p>')
 
     # the middle: everything from the effort section up to the FAQ
@@ -241,8 +243,8 @@ compare_faq = [
   "Nomadtable helps travellers find each other and plan things together in a chat. min skips the planning: the time, place and payment come with the offer, so you tap once and go."),
  ("How is min different from Meetup, Luma or Eventbrite?",
   "Meetup, Luma and Eventbrite list events that organisers schedule, often weeks ahead, and many draw a big crowd. min is for the free hour you have right now: small, everyday things nearby, like a coffee or a museum hour, ready to go in one tap."),
- ("Which one should I use?",
-  "For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, min."),
+ ("What's the best app to meet people in Helsinki?",
+  "It depends on when you're free. For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, alone or with people nearby, min."),
  ("Is min a subscription?",
   "No. Using min is free. When you join an activity you prepay its item, like the coffee or the museum ticket, plus a small service fee."),
 ]
@@ -256,6 +258,11 @@ compare_css = '''
   .vs td { color: color-mix(in srgb, var(--ink) 80%, transparent); }
   .vs .vs-min th, .vs .vs-min td { color: var(--night-amber); font-weight: var(--font-weight-semibold); }
   .vs tr:last-child th, .vs tr:last-child td { border-bottom: 0; }
+  /* compact hero: the answer, not a showcase. One column, no cards, the table right after. */
+  .hero.hero--cry { min-height: 0 !important; height: auto !important; padding-block: clamp(72px, 12vh, 120px) clamp(56px, 9vh, 96px); }
+  .hero--app.hero--cry .shell { grid-template-columns: minmax(0, 1fr) !important; max-width: 760px; }
+  .hero--app.hero--cry .lede.cry-sub { max-width: 52ch; }
+  .hero--cry .scroll-cta { display: none; }
   /* four 'fits better' cards: two by two, not three and one */
   #fit .facts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 720px) { #fit .facts__grid { grid-template-columns: minmax(0, 1fr); } }
@@ -276,6 +283,7 @@ compare_sections = f'''    <!-- ── the side-by-side ────────
     <section class="effort" id="how" data-reveal>
       <div class="shell">
         <h2 class="effort__title rise">Same idea, <em class="effort__less">different hour</em></h2>
+        <p class="lede section-lede rise" data-delay="1" style="margin: 20px auto 0">Seven ways to meet people in Helsinki, side by side.</p>
         <div class="vs-panel resin rise" data-delay="2">
           <table class="vs">
             <thead><tr><th scope="col"><span class="visually-hidden">App</span></th>{thead}</tr></thead>
@@ -305,17 +313,17 @@ compare_sections = f'''    <!-- ── the side-by-side ────────
 '''
 build(path="compare",
       comment=f"NOT RELEASED YET: noindex and not in sitemap.xml or llms.txt. Comparison page from the AEO suggestions doc (min/aeo/AEO suggestions 2026-11-23.md, section 3), widened to {APPS}. Publish after the beta starts, so min's row is live, not planned, and re-check the other rows first. To release: drop the robots meta, add the page to sitemap.xml and llms.txt, and link it from the homepage footer.",
-      title=f"min vs {APPS}: today vs next week | min",
-      desc="Timeleft and 222 seat you with strangers on a set day. Meetup, Luma and Eventbrite list events weeks ahead. Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people. An honest side-by-side.",
-      og_desc=f"min vs {APPS}: today vs next week, side by side.",
-      h1=["most apps plan", "for next week.", "min is for right now."],
-      sub="An <i>honest</i> side-by-side with Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite.",
-      actions=None,
-      fineprint="Launching for <b>all Helsinki-area students</b> first. Coming <b>Early 2027</b>.",
+      title=f"Meeting people in Helsinki: min vs {APPS} | min",
+      desc="Ways to meet people in Helsinki, compared: Timeleft and 222 seat you with strangers on a set day, Meetup, Luma and Eventbrite list events weeks ahead, Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people.",
+      og_desc=f"Meeting people in Helsinki: min vs {APPS}, side by side.",
+      h1=["meeting people", "in Helsinki?", "here's how the apps compare."],
+      sub="Short answer: Timeleft and 222 plan dinners with strangers, Meetup, Luma and Eventbrite list events ahead, and Nomadtable is for travellers. min is for the free hour you have <i>right now</i>.",
+      actions=button("#how", "See the side-by-side"), hero_cards=False,
+      fineprint="min launches for <b>Helsinki-area students</b> in <b>Early 2027</b>.",
       sections=compare_sections, faq=compare_faq, faq_h2="Questions people ask when comparing",
       closer_h2="Free hour coming up?",
       closer_lede="min launches for students in the Helsinki area in early 2027. Join the\n          waitlist and be one of the first to swap a scroll for something real.",
       closer_actions=None, closer_fine=None, dock=None, extra_css=compare_css,
       scripts="<script type=\"module\">\n  import { waitlistForms } from '/assets/js/waitlist-form.js?v=20260922a';\n"
-              + BASE_IMPORTS.format(extra="") + "\n  waitlistForms();   // hero + closer, the same module /waitlist posts through\n</script>")
+              + "\n  waitlistForms();   // hero + closer, the same module /waitlist posts through\n</script>")
 print("ok")

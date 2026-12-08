@@ -12,14 +12,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week | min</title>
-<meta name="description" content="Timeleft and 222 seat you with strangers on a set day. Meetup, Luma and Eventbrite list events weeks ahead. Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people. An honest side-by-side.">
+<title>Meeting people in Helsinki: min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite | min</title>
+<meta name="description" content="Ways to meet people in Helsinki, compared: Timeleft and 222 seat you with strangers on a set day, Meetup, Luma and Eventbrite list events weeks ahead, Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people.">
 <meta name="theme-color" content="#2F333F">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://hellomin.app/compare/">
 
-<meta property="og:title" content="min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week | min">
-<meta property="og:description" content="min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week, side by side.">
+<meta property="og:title" content="Meeting people in Helsinki: min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite | min">
+<meta property="og:description" content="Meeting people in Helsinki: min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite, side by side.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hellomin.app/compare/">
 <meta property="og:site_name" content="min">
@@ -39,8 +39,8 @@
       "@type": "WebPage",
       "@id": "https://hellomin.app/compare/#page",
       "url": "https://hellomin.app/compare/",
-      "name": "min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite: today vs next week | min",
-      "description": "Timeleft and 222 seat you with strangers on a set day. Meetup, Luma and Eventbrite list events weeks ahead. Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people. An honest side-by-side.",
+      "name": "Meeting people in Helsinki: min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite | min",
+      "description": "Ways to meet people in Helsinki, compared: Timeleft and 222 seat you with strangers on a set day, Meetup, Luma and Eventbrite list events weeks ahead, Nomadtable is for travellers planning together. min is for the free hour you have right now, alone or with people.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://hellomin.app/#website"
@@ -90,10 +90,10 @@
         },
         {
           "@type": "Question",
-          "name": "Which one should I use?",
+          "name": "What's the best app to meet people in Helsinki?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, min."
+            "text": "It depends on when you're free. For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, alone or with people nearby, min."
           }
         },
         {
@@ -486,6 +486,11 @@
   .vs td { color: color-mix(in srgb, var(--ink) 80%, transparent); }
   .vs .vs-min th, .vs .vs-min td { color: var(--night-amber); font-weight: var(--font-weight-semibold); }
   .vs tr:last-child th, .vs tr:last-child td { border-bottom: 0; }
+  /* compact hero: the answer, not a showcase. One column, no cards, the table right after. */
+  .hero.hero--cry { min-height: 0 !important; height: auto !important; padding-block: clamp(72px, 12vh, 120px) clamp(56px, 9vh, 96px); }
+  .hero--app.hero--cry .shell { grid-template-columns: minmax(0, 1fr) !important; max-width: 760px; }
+  .hero--app.hero--cry .lede.cry-sub { max-width: 52ch; }
+  .hero--cry .scroll-cta { display: none; }
   /* four 'fits better' cards: two by two, not three and one */
   #fit .facts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 720px) { #fit .facts__grid { grid-template-columns: minmax(0, 1fr); } }
@@ -649,122 +654,26 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
       </div>
 
       <h1 class="rise" data-delay="2">
-        <span class="hero__line cry-soft">most apps plan</span>
-        <span class="hero__line cry-soft">for next week.</span>
-        <span class="hero__line hero__line--lit">min is for right now.</span>
+        <span class="hero__line cry-soft">meeting people</span>
+        <span class="hero__line cry-soft">in Helsinki?</span>
+        <span class="hero__line hero__line--lit">here's how the apps compare.</span>
       </h1>
-      <p class="lede cry-sub rise" data-delay="3">An <i>honest</i> side-by-side with Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite.</p>
-      <!-- The signup itself, not a link to it: /waitlist is one more tap
-           between wanting in and being in. Same <form> contract, same
-           Worker, bound by waitlist-form.js. -->
+      <p class="lede cry-sub rise" data-delay="3">Short answer: Timeleft and 222 plan dinners with strangers, Meetup, Luma and Eventbrite list events ahead, and Nomadtable is for travellers. min is for the free hour you have <i>right now</i>.</p>
       <div class="hero__actions">
         <div class="signup-block rise" data-delay="4">
-          <form class="signup" data-signup novalidate>
-            <div class="signup__row">
-              <input class="signup__input" id="hero-email" type="email" name="email" required
-                     placeholder="you@example.com" autocomplete="email" inputmode="email"
-                     aria-label="Your email">
-              <button class="btn btn--primary btn--lg" type="submit">
-                <span class="btn__fill" aria-hidden="true"></span>
-                <span class="btn__flash" aria-hidden="true"></span>
-                <span class="btn__label">Join waitlist</span>
-                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <a class="btn btn--primary btn--lg" href="#how">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="btn__flash" aria-hidden="true"></span>
+            <span class="btn__label">See the side-by-side</span>
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-              </button>
-            </div>
-            <!-- Honeypot: hidden from humans, bots tend to fill it. Leave empty. -->
-            <input class="visually-hidden" type="text" name="website"
-                   tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="field-error" role="alert"></p>
-            <p class="status" role="status"></p>
-          </form>
-          <div class="signup__done" data-signup-done hidden>
-            <span class="signup__tick" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                   stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
-            </span>
-            <div>
-              <strong>You're on the list</strong>
-              <span>We'll email you the moment min opens in your neighbourhood</span>
-            </div>
-          </div>
+          </a>
         </div>
       </div>
-      <p class="fineprint rise" data-delay="5">Launching for <b>all Helsinki-area students</b> first. Coming <b>Early 2027</b>.</p>
+      <p class="fineprint rise" data-delay="5">min launches for <b>Helsinki-area students</b> in <b>Early 2027</b>.</p>
       </div>
 
-      <!-- min's live offers, as the app shows them: a coverflow of the
-           Figma offer card (activity-card.css; min-app › 11 Offer card,
-           node 2730:969), placed by offer-flow.css and stepped by
-           offer-flow.js. Example offers: the photos are generated and the
-           venues made up, so no real business or person is implied. -->
-      <div class="oflow rise" data-delay="4" data-offer-flow tabindex="0"
-           role="region" aria-roledescription="carousel" aria-label="Example offers from min">
-        <div class="oflow__track">
-          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="1 of 4: Coffee and chat">
-            <div class="acard__head"><p class="acard__kind">group activity</p><p class="acard__time" data-countdown="400"><span class="acard__in">starts in</span><span class="acard__clock">06:40</span></p><p class="acard__status">live now</p></div>
-            <div class="acard__photo">
-              <img src="/assets/img/offers/photo-coffee.jpg" alt="Friends chatting over coffee and cinnamon buns in a cosy café" width="720" height="576" decoding="async">
-              <div class="acard__words">
-                <p class="acard__title">Coffee and chat</p>
-                <p class="acard__venue">@ Kahvila Kanelitaivas</p><p class="acard__length">~30 mins</p>
-                <p class="acard__blurb">Warm coffee, fresh pulla and a quick casual chat with people you might vibe with ;)</p>
-              </div>
-            </div>
-            <div class="acard__panels">
-              <div class="acard__panel acard__who"><ul class="acard__people"><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-jane.png" alt="" width="132" height="125"></span><span><span class="acard__name">Jane</span><span class="acard__common" aria-label="In common: same uni"><span>same uni</span></span></span></li><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-tim.png" alt="" width="132" height="125"></span><span><span class="acard__name">Tim</span><span class="acard__common" aria-label="In common: film nerd"><span>film nerd</span></span></span></li></ul><div class="acard__spots" aria-hidden="true"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"></div><p class="acard__filled">2 of 5 spots filled</p></div>
-              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">☕</span><span><span>Coffee</span><br><span class="acard__price">€3.50</span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🥐</span><span><span>Coffee &amp; pulla set</span><br><span class="acard__price"><s>€6.00</s> <b>€5.25</b></span></span></li></ul></div>
-            </div>
-          </div>
-          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="2 of 4: Board game night">
-            <div class="acard__head"><p class="acard__kind">group activity</p><p class="acard__time" data-countdown="735"><span class="acard__in">starts in</span><span class="acard__clock">12:15</span></p><p class="acard__status">live now</p></div>
-            <div class="acard__photo">
-              <img src="/assets/img/offers/photo-boardgames.jpg" alt="Friends laughing around a board game in a warm game café" width="720" height="576" decoding="async">
-              <div class="acard__words">
-                <p class="acard__title">Board game night</p>
-                <p class="acard__venue">@ Noppakolo Game Café</p><p class="acard__length">~2 hours</p>
-                <p class="acard__blurb">Pull up a chair, learn a new game and play a few rounds with fellow game nerds.</p>
-              </div>
-            </div>
-            <div class="acard__panels">
-              <div class="acard__panel acard__who"><ul class="acard__people"><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-dalia.png" alt="" width="132" height="125"></span><span><span class="acard__name">Dalia</span><span class="acard__common" aria-label="In common: D&amp;D, sci-fi"><span>D&amp;D</span><span>sci-fi</span></span></span></li></ul><div class="acard__spots" aria-hidden="true"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"></div><p class="acard__filled">1 of 4 spots filled</p></div>
-              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🎲</span><span><span>Table fee</span><br><span class="acard__price">€4.00</span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🍺</span><span><span>Table + a drink</span><br><span class="acard__price"><s>€9.00</s> <b>€7.50</b></span></span></li></ul></div>
-            </div>
-          </div>
-          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="3 of 4: Bouldering drop-in">
-            <div class="acard__head"><p class="acard__kind">group activity</p><p class="acard__time" data-countdown="870"><span class="acard__in">starts in</span><span class="acard__clock">14:30</span></p><p class="acard__status">live now</p></div>
-            <div class="acard__photo">
-              <img src="/assets/img/offers/photo-bouldering.jpg" alt="A climber on a bouldering wall while two friends cheer from the mat" width="720" height="576" decoding="async">
-              <div class="acard__words">
-                <p class="acard__title">Bouldering drop-in</p>
-                <p class="acard__venue">@ Otelauta Bouldering</p><p class="acard__length">~90 mins</p>
-                <p class="acard__blurb">First-timer friendly. Try a few problems, cheer each other on, juice after.</p>
-              </div>
-            </div>
-            <div class="acard__panels">
-              <div class="acard__panel acard__who"><ul class="acard__people"><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-tim.png" alt="" width="132" height="125"></span><span><span class="acard__name">Tim</span><span class="acard__common" aria-label="In common: first-timer"><span>first-timer</span></span></span></li><li class="acard__person"><span class="acard__pebble"><img src="/assets/img/offers/avatar-dalia.png" alt="" width="132" height="125"></span><span><span class="acard__name">Dalia</span><span class="acard__common" aria-label="In common: sci-fi"><span>sci-fi</span></span></span></li></ul><div class="acard__spots" aria-hidden="true"><img src="/assets/img/offers/open-spot.svg" alt="" width="22" height="22"></div><p class="acard__filled">2 of 3 spots filled</p></div>
-              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🧗</span><span><span>Student day pass</span><br><span class="acard__price"><s>€14.00</s> <b>€11.00</b></span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">👟</span><span><span>Shoe rental</span><br><span class="acard__price">€4.00</span></span></li></ul></div>
-            </div>
-          </div>
-          <div class="acard oflow__card" role="group" aria-roledescription="slide" aria-label="4 of 4: A quiet museum hour">
-            <div class="acard__head"><p class="acard__kind">solo activity</p><p class="acard__time" data-countdown="180"><span class="acard__in">starts in</span><span class="acard__clock">03:00</span></p><p class="acard__status">open now</p></div>
-            <div class="acard__photo">
-              <img src="/assets/img/offers/photo-museum.jpg" alt="Someone looking at a large abstract painting in a quiet, light-filled gallery" width="720" height="576" decoding="async">
-              <div class="acard__words">
-                <p class="acard__title">A quiet museum hour</p>
-                <p class="acard__venue">@ Valohalli Art Museum</p><p class="acard__length">~1 hour</p>
-                <p class="acard__blurb">A slow wander through the new exhibition, at your own pace. No one to wait for.</p>
-              </div>
-            </div>
-            <div class="acard__panels">
-              <div class="acard__panel acard__who acard__who--solo"><div class="acard__solo"><b>Just you</b><span>no group to fill, so go whenever you like</span></div></div>
-              <div class="acard__panel"><ul class="acard__items"><li class="acard__item"><span class="acard__thumb" aria-hidden="true">🎟</span><span><span>Student ticket</span><br><span class="acard__price">€10.00</span></span></li><li class="acard__item"><span class="acard__thumb" aria-hidden="true">☕</span><span><span>Ticket + coffee</span><br><span class="acard__price"><s>€14.00</s> <b>€12.00</b></span></span></li></ul></div>
-            </div>
-          </div>
-        </div>
-        <div class="wmin min-wave" data-min-wave data-reflect aria-hidden="true"></div>
-      </div>
 
     </div>
 
@@ -803,6 +712,7 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
     <section class="effort" id="how" data-reveal>
       <div class="shell">
         <h2 class="effort__title rise">Same idea, <em class="effort__less">different hour</em></h2>
+        <p class="lede section-lede rise" data-delay="1" style="margin: 20px auto 0">Seven ways to meet people in Helsinki, side by side.</p>
         <div class="vs-panel resin rise" data-delay="2">
           <table class="vs">
             <thead><tr><th scope="col"><span class="visually-hidden">App</span></th><th scope="col">When you go</th><th scope="col">Who you're with</th><th scope="col">Who plans it</th><th scope="col">What you pay</th></tr></thead>
@@ -886,9 +796,9 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
             </p></div>
           </details>
           <details class="faq__item resin rise" data-delay="3">
-            <summary>Which one should I use?<i aria-hidden="true"></i></summary>
+            <summary>What's the best app to meet people in Helsinki?<i aria-hidden="true"></i></summary>
             <div class="faq__answer"><p>
-              For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, min.
+              It depends on when you're free. For a planned dinner with a table of strangers, Timeleft or 222. For meeting other travellers, Nomadtable. For a community or a big event, Meetup, Luma or Eventbrite. For something real to do with a free hour right now, alone or with people nearby, min.
             </p></div>
           </details>
           <details class="faq__item resin rise" data-delay="3">
@@ -988,12 +898,7 @@ addEventListener('orientationchange',function(){w=-1;setTimeout(pin,120);});})()
 <script type="module" src="/assets/js/landing.js?v=20261105b"></script>
 <script type="module">
   import { waitlistForms } from '/assets/js/waitlist-form.js?v=20260922a';
-  import { offerFlow } from '/assets/js/offer-flow.js?v=20261105a';
-  import { offerCountdowns } from '/assets/js/offer-countdown.js?v=20261105b';
-  import { minWave } from '/assets/js/min-wave.js?v=20261104a';
-  offerFlow();       // the hero's coverflow of offer cards
-  offerCountdowns(); // the cards' 'starts in mm:ss' timers tick
-  minWave();         // min in front of the cards: live eyes, reflection
+
   waitlistForms();   // hero + closer, the same module /waitlist posts through
 </script>
 </body>
