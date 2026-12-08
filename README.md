@@ -17,6 +17,12 @@ waitlist submissions.
 ├── privacy/index.html      The one privacy policy: the min app's, then the website's (waitlist, surveys, forms). Generated: never edit by hand. Run scripts/privacy-from-min.py on legal/privacy-policy.md from the min repo
 ├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
+├── helsinki/index.html     Helsinki city page (draft, noindex): a copy of the homepage with Helsinki words, made by scripts/build-helsinki.py: rerun it when the homepage changes. Release steps in its top comment
+├── venues/index.html       Venue page (draft, noindex), own layout: the offer being set up, who walks in, a day timeline, events you host, in-not-out vs delivery
+├── compare/index.html      Meeting people in Helsinki, compared by when you're free (draft, noindex): time ruler, one-tap picker, a card per app. Re-check the other apps' rows before release
+├── irl-social-apps/        Category explainer: what an IRL social app is, the four kinds (draft, noindex)
+├── helsinki/guides/        Hub for the Helsinki guides; each guide is helsinki/<slug>/ (drafts, noindex)
+│                           All of the above come from scripts/build-story-pages.py + scripts/guides.json (styles: assets/css/story.css). Add a guide = add an entry to guides.json and rerun. RELEASED = True releases them all
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)
