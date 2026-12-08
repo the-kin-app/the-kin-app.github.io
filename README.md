@@ -18,8 +18,11 @@ waitlist submissions.
 ├── privacy/website.md      The website's part of /privacy/: edit this, then run the script
 ├── privacy-policy/index.html  Redirect to /privacy/ for old links, such as in welcome emails already sent
 ├── helsinki/index.html     Helsinki city page (draft, noindex): a copy of the homepage with Helsinki words, made by scripts/build-helsinki.py: rerun it when the homepage changes. Release steps in its top comment
-├── venues/index.html       Public venue page (draft, noindex): made from the homepage by scripts/build-venues-compare.py. New crowd, your timing, your own events, people back in the room
-├── compare/index.html      Meeting people in Helsinki: min vs Timeleft, 222, Nomadtable, Meetup, Luma and Eventbrite (draft, noindex), built from the homepage: publish after the beta starts, re-check the other rows first
+├── venues/index.html       Venue page (draft, noindex), own layout: the offer being set up, who walks in, a day timeline, events you host, in-not-out vs delivery
+├── compare/index.html      Meeting people in Helsinki, compared by when you're free (draft, noindex): time ruler, one-tap picker, a card per app. Re-check the other apps' rows before release
+├── irl-social-apps/        Category explainer: what an IRL social app is, the four kinds (draft, noindex)
+├── helsinki/guides/        Hub for the Helsinki guides; each guide is helsinki/<slug>/ (drafts, noindex)
+│                           All of the above come from scripts/build-story-pages.py + scripts/guides.json (styles: assets/css/story.css). Add a guide = add an entry to guides.json and rerun. RELEASED = True releases them all
 ├── qr/index.html           QR code that links to the waitlist
 ├── survey/pro/index.html   The Pro survey — six questions on what to gate and at what price (see below)
 ├── survey/v2/index.html    The IRL activities survey — anonymous, nine pages, posts to POST /survey/v2 (spec: min/surveys/user survey.md)
