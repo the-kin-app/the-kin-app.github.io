@@ -330,6 +330,14 @@ body.wlq {
   max-width: 26ch;
 }
 .hslide--problem .hslide__say { gap: var(--space-3); }
+/* Its larger type needs the height back on a shorter phone, or the last
+   line is sliced by the banner's clip. The figure gives it up. */
+@media (max-height: 700px) {
+  .hslide--problem .hslide__fig { --fig-h: min(23svh, 200px); }
+}
+@media (max-height: 600px) {
+  .hslide--problem .hslide__fig { --fig-h: 18svh; }
+}
 
 /* ---- the pebbles -------------------------------------------
    Also the control. They are real buttons with a hit area larger
@@ -970,6 +978,12 @@ body.wlq .wlq-when {
 }
 body.wlq .hslide__say p {
   color: var(--scene-ink-soft);
+  transition: color var(--cam-dur) var(--cam-ease) 140ms;
+}
+/* The captions under the three figures sit on the ground too. Left on
+   --ink-soft they stayed pale on the pale shore and vanished. */
+body.wlq .mbeat b {
+  color: var(--scene-ink);
   transition: color var(--cam-dur) var(--cam-ease) 140ms;
 }
 /* ⚠️ NO ACCENT ON STATIC TEXT. Violet marks things that can be pressed
