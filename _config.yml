@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll (legacy build from main).
+# Jekyll skips anything starting with a dot, which would drop
+# /.well-known/brand-facts.json from the live site. This is the only
+# setting here: no templates, no plugins, everything else is the default.
+include:
+  - .well-known
