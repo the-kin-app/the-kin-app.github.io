@@ -8,7 +8,11 @@ the min repo, then run
 
     python3 scripts/privacy-from-min.py /path/to/min-repo/legal/privacy-policy.md
 
-and commit the result.
+and commit the result. "Last updated" on the page is the newer of the two
+files' dates. The app's text can change without a new version; then add the
+day of its last change, or the page shows a date that is too old:
+
+    python3 scripts/privacy-from-min.py --updated YYYY-MM-DD /path/to/...
 
 The page then adds the website's own part (the waitlist, surveys and forms),
 which is written in this repo, in privacy/website.md, in the same Markdown.
@@ -76,7 +80,7 @@ def website():
     return datetime.date.fromisoformat(m.group(1)), rest.strip()
 
 
-def main(src, out):
+def main(src, out, updated=None):
     raw = open(src, encoding="utf-8").read()
     first, _, rest = raw.partition("\n")
     m = re.fullmatch(r"Version: (\d{4}-\d{2}-\d{2})(\.\d{1,3})?", first)
@@ -87,7 +91,7 @@ def main(src, out):
     if "PLACEHOLDER:" in text:
         sys.exit(f"{src}: the text still has placeholders; not publishing it")
     site_date, site_text = website()
-    date = max(datetime.date.fromisoformat(m.group(1)), site_date)
+    date = max(datetime.date.fromisoformat(m.group(1)), site_date, updated or site_date)
     pretty = f"{date.day} {date:%B %Y}"
     page = TEMPLATE.format(version=version, date=pretty, body=body(text) + "\n" + body(site_text))
     open(out, "w", encoding="utf-8").write(page)
@@ -147,6 +151,10 @@ TEMPLATE = """<!DOCTYPE html>
 """
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
+    args, updated = sys.argv[1:], None
+    if args[:1] == ["--updated"] and len(args) > 1:
+        updated = datetime.date.fromisoformat(args[1])
+        args = args[2:]
+    if len(args) not in (1, 2):
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else "privacy/index.html")
+    main(args[0], args[1] if len(args) == 2 else "privacy/index.html", updated)
