@@ -38,7 +38,7 @@
    same share of those, so the comparison still holds. Which is why ?l=, ?p=,
    ?v= and ?s= stay in the address bar — with nothing persisted, the URL *is*
    the attribution. */
-import { API_BASE, attribution } from '/assets/js/scan-attribution.js?v=20260922a';
+import { API_BASE, attribution, campaign } from '/assets/js/scan-attribution.js?v=20261226a';
 
 const SUBMIT_URL = API_BASE + '/waitlist';
 
@@ -159,6 +159,10 @@ export function waitlistForm(form) {
        LOCATIONS already work. Both sides have to list a school or the answer
        lands as NULL — see outputs/school-field-spec-2026-09-17.md. */
     if (school) payload.school = school;
+
+    /* Which of our own links brought them (the Instagram bio, an ad), when the
+       address says so. Same rule as school: absent, the body is unchanged. */
+    if (campaign) Object.assign(payload, campaign);
 
     const original = label.textContent;
     button.disabled = true;

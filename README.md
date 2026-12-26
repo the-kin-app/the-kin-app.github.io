@@ -562,6 +562,22 @@ reaches.
 arrival ping would normally want lives in the Worker instead, as
 `WHERE landed_at IS NULL`.
 
+### Campaign links
+
+Links we post ourselves carry `utm_*` tags instead of a scan token, and the
+same module reads them: it counts the visit with `POST /utm/land`, adds the
+tags to the signup, and copies them onto links to `/`, `/waitlist/` and
+`/ads/` so they survive a second page. Read the result from
+`GET /admin/campaigns` in the Worker. The format for an ad:
+
+```
+https://hellomin.app/?utm_source=instagram&utm_medium=paid&utm_campaign=<campaign>&utm_content=<creative>
+```
+
+Use letters, digits, `.`, `_` and `-`. Capitals and spaces are tidied up;
+anything else drops that tag. An `fbclid` is noted as present or not, and its
+value is never sent.
+
 ### The letters moved on 2026-09-16
 
 This test used to be two homepages: a static-headline control at `/`, and the

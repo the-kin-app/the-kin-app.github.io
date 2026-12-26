@@ -30,6 +30,14 @@
      s  this scan's token — the handle that ties scan, arrival
         and signup into one funnel
 
+   Links we post ourselves (the Instagram bio, stories, ads) carry the
+   usual campaign tags instead, and are read here too (added 2026-12-26):
+
+     hellomin.app/?utm_source=instagram&utm_medium=paid
+                  &utm_campaign=<campaign>&utm_content=<creative>
+
+   See CAMPAIGN LINKS below.
+
    Codes already on walls point at api.kinapp.social, the OLD host,
    kept alive permanently because printed paper cannot be reissued.
    Both hosts run this same Worker and redirect here identically.
@@ -124,8 +132,13 @@ function reportArrival() {
      a second ping and the Worker ignores it: the UPDATE only matches where
      landed_at IS NULL, so the arrival keeps its original timestamp and the
      count cannot be inflated by anyone hammering refresh. */
-  const url = API_BASE + '/scan/land';
-  const body = JSON.stringify({ s: token });
+  return beacon('/scan/land', { s: token });
+}
+
+/* A function declaration, so it is hoisted for reportArrival's call below. */
+function beacon(path, data) {
+  const url = API_BASE + path;
+  const body = JSON.stringify(data);
 
   try {
     /* text/plain keeps it a simple request: no OPTIONS, no round trip before
@@ -152,3 +165,80 @@ function reportArrival() {
 }
 
 export const arrived = reportArrival();
+
+/* ---- CAMPAIGN LINKS --------------------------------------------
+   The same idea as a poster scan, for links people tap: which link brought
+   this visit, how many visits it brought, and how many of those signed up.
+
+   The tags say which link was tapped. They are the same for everyone who taps
+   it, so they identify nobody, and like everything above they are read from
+   the address and never written to the device. */
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+const UTM_RE = /^[a-z0-9._-]{1,64}$/;
+
+/* Ad links are typed by hand into Meta's boost screen, so forgive case and
+   spaces: "January Poster" is stored as january-poster. Anything else outside
+   the shape is dropped. The Worker checks the shape again. */
+const readTag = (key) => {
+  const value = (params.get(key) || '').trim().toLowerCase().replace(/\s+/g, '-');
+  return UTM_RE.test(value) ? value : null;
+};
+
+const tags = {};
+for (const key of UTM_KEYS) {
+  const value = readTag(key);
+  if (value) tags[key] = value;
+}
+
+/* Instagram and Facebook add ?fbclid=<id> to links tapped inside them, ads and
+   ordinary posts alike. The id is Meta's and could be matched to a person, so
+   it is never sent anywhere: only whether one was there, which still says
+   "from Instagram or Facebook" when a link went out without tags. */
+const fromMeta = params.has('fbclid');
+
+/* null when the visit carried neither, so that an untagged signup posts the
+   exact body it always has. */
+export const campaign = Object.keys(tags).length || fromMeta
+  ? { ...tags, fbclid_present: fromMeta }
+  : null;
+
+/* One visit, one count. A poster scan has a token the Worker can use to ignore
+   repeats; a link has nothing of the kind, so repeats are left out here:
+   reloads and the back button by the navigation type, and a second page of
+   ours by the referrer, since the tags are carried along to it below. */
+function isFirstPage() {
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (nav && nav.type !== 'navigate') return false;
+  return !document.referrer.startsWith(window.location.origin + '/');
+}
+
+function reportCampaignVisit() {
+  if (!campaign || !isFirstPage()) return false;
+  return beacon('/utm/land', {
+    ...campaign,
+    variant: attribution.variant,
+    path: window.location.pathname,
+  });
+}
+
+/* Nothing is stored, so the address is the only memory there is. Somebody who
+   taps an ad, lands on the homepage and then follows "Waitlist" has to take
+   the tags along or they sign up as "came from nowhere". fbclid goes along as
+   a bare 1, not as Meta's id. */
+const SIGNUP_PATHS = new Set(['/', '/waitlist/', '/ads/']);
+
+function carryTags() {
+  if (!campaign) return;
+  document.querySelectorAll('a[href]').forEach((a) => {
+    /* "#hero-email" is a jump on this page, not a way off it. */
+    if (a.getAttribute('href').startsWith('#')) return;
+    const url = new URL(a.href, window.location.href);
+    if (url.origin !== window.location.origin || !SIGNUP_PATHS.has(url.pathname)) return;
+    for (const [key, value] of Object.entries(tags)) url.searchParams.set(key, value);
+    if (fromMeta) url.searchParams.set('fbclid', '1');
+    a.href = url.pathname + url.search + url.hash;
+  });
+}
+
+/* A counter must never be the reason a page or its form stops working. */
+try { reportCampaignVisit(); carryTags(); } catch (e) { /* one visit uncounted */ }
