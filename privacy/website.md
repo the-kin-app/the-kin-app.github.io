@@ -8,7 +8,7 @@ then run the script; never edit privacy/index.html by hand.
 
 Change the date on the next line when you change the text.
 -->
-Updated: 2026-12-05
+Updated: 2026-12-26
 
 ## The waitlist, surveys and forms on this website
 
@@ -21,6 +21,9 @@ This part covers hellomin.app itself: the waitlist, the surveys and the business
 - A name or nickname: whatever you're comfortable giving us, no legal name required.
 - Either an email address or a phone number, whichever you choose. We ask for one contact method, not both.
 - If you joined from an ad (hellomin.app/ads/), which school you picked from the list, or that you told us you aren't a student. It tells us whether our ads reached the people min is being built for first. "Not a student" gets you on the waitlist like any other answer.
+- How you found us, if the link or QR code you used says so: for example our Instagram bio, a particular ad, or a poster at a particular campus and when its code was scanned. This describes the link or the poster, not you. If you came from Instagram or Facebook, we note that you did, but not the click ID they add to the link.
+
+We also count how many visits our links and QR codes bring, whether or not anyone signs up. Those counts hold nothing about who visited, and we don't use cookies for them.
 
 **Surveys** (hellomin.app/survey/):
 
@@ -37,6 +40,7 @@ We do not collect your IP address, browser or device information, or other techn
 ### Why we collect it
 
 - Waitlist details: to tell you when min launches, and to send occasional updates before launch, such as progress news and beta invites.
+- How you found us: to see which posts, ads and posters bring people to min, so we know what is worth doing again.
 - Survey answers: to understand how people meet up now and what min should be. An email you give us is used only for what you ticked, such as the draw or the waitlist.
 - Business form details: to work out whether a hyperlocal offers feature is worth building and how to price and design it, and to contact you about a pilot if you asked to hear about one.
 
