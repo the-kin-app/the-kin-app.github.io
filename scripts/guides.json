@@ -1,0 +1,238 @@
+{
+  "_readme": "Helsinki guides for scripts/build-story-pages.py. One entry = one page at /helsinki/<slug>/. Rules: answer in the first sentence; only name long-standing public places; no prices, opening hours or dates that go stale; no 'only', 'best ever' or claims about competitors. Tags: Free, €, €€, Solo-friendly, Groups, Indoors, Outdoors, Evening, Any weather.",
+  "guides": [
+    {
+      "slug": "things-to-do-alone",
+      "title": "Things to do alone in Helsinki",
+      "seo_title": "Things to do alone in Helsinki: 7 good solo plans",
+      "desc": "The best things to do alone in Helsinki: a quiet museum hour, a library that feels like a living room, a sauna by the sea, an island walk. Solo plans that feel good, not lonely.",
+      "card": "Solo plans that feel good, not lonely: museums, saunas, islands and a library like a living room.",
+      "answer": "Helsinki is an easy city to enjoy alone. Go for a quiet hour at Ateneum or Amos Rex, read at Oodi Central Library, take the ferry to Suomenlinna, or sit in a traditional public sauna like Kotiharju. Nobody will look twice: doing things solo is normal here.",
+      "ideas": [
+        {"t": "A quiet museum hour", "p": "Ateneum for Finnish classics, Kiasma for contemporary art, Amos Rex for the underground galleries under its domed square. A museum alone is better than with company: your pace, your stops.", "tags": ["€", "Solo-friendly", "Indoors", "Any weather"]},
+        {"t": "Oodi Central Library", "p": "Helsinki's living room. Free to walk in, read, work or just sit by the big windows on the top floor. There's a makerspace too, if you'd rather make something than read.", "tags": ["Free", "Solo-friendly", "Indoors"]},
+        {"t": "Ferry to Suomenlinna", "p": "The sea fortress is a short ferry ride from Market Square on a regular HSL ticket. Walk the walls, find a rock to sit on, and watch the ships go by.", "tags": ["€", "Solo-friendly", "Outdoors"]},
+        {"t": "A traditional public sauna", "p": "Kotiharjun sauna in Kallio has been heating its wood stove for nearly a century. Go alone: the bench conversations with strangers are half the point, and silence is fine too.", "tags": ["€", "Solo-friendly", "Indoors", "Evening"]},
+        {"t": "A café with a book", "p": "Café Regatta, the little red cottage by the sea in Töölö, is the classic. Grab a cinnamon bun, sit outside, and stay as long as you like.", "tags": ["€", "Solo-friendly", "Outdoors"]},
+        {"t": "A bouldering drop-in", "p": "Bouldering gyms like Boulderkeskus and Kiipeilyareena don't need a partner. Climb a few problems, rest, try again. People chat between climbs, which makes it a soft way to meet others too.", "tags": ["€€", "Solo-friendly", "Indoors"]},
+        {"t": "An evening at the cinema", "p": "Cinema Orion, run by the national film archive, shows classics and rarities in a beautiful old hall. Sitting alone in a cinema is one of the great solo pleasures.", "tags": ["€", "Solo-friendly", "Evening", "Indoors"]}
+      ],
+      "min": "min shows solo activities nearby that start straight away, with no group to wait for: a museum hour, a café, a climbing drop-in. Prepay in one tap and go.",
+      "faq": [
+        ["Is it normal to do things alone in Helsinki?", "Yes. Going to a museum, a sauna, a café or the cinema alone is completely normal in Helsinki, and nobody will find it strange."],
+        ["What's a good free thing to do alone in Helsinki?", "Oodi Central Library is free to visit and a great place to read, work or watch the city from the top floor. Walking the shoreline from Kaivopuisto to Hernesaari is free too."],
+        ["Is there an app for things to do alone nearby?", "Yes. min shows solo activities close by that you can go to right now, like a quiet museum hour or a bouldering drop-in, with the time, place and payment sorted in one tap."]
+      ],
+      "related": ["free-hour", "rainy-day", "saunas", "meet-people"]
+    },
+    {
+      "slug": "meet-people",
+      "title": "How to meet people in Helsinki",
+      "seo_title": "How to meet people in Helsinki (and actually make friends)",
+      "desc": "How to meet people in Helsinki: do something together instead of small talk. Student clubs, language cafés, climbing gyms, saunas and small activities with people who share your interests.",
+      "card": "Finns bond over doing things, not small talk. Here's where that happens.",
+      "answer": "The easiest way to meet people in Helsinki is to do something together rather than go looking for small talk. Join a student club or nation, try a language café, go bouldering, or join small activities with people who share an interest. Finns open up around a shared activity, and again the second time.",
+      "ideas": [
+        {"t": "Do the same thing twice", "p": "Finnish friendships grow from repetition. The second time you show up to the same climbing session, choir or club night, people recognise you, and the third time they save you a seat.", "tags": ["Free", "Groups"]},
+        {"t": "Student clubs and nations", "p": "Universities in Helsinki have hundreds of student associations, from hobby clubs to the University of Helsinki's student nations. Pick one around something you actually like, not just the biggest party.", "tags": ["Free", "Groups"]},
+        {"t": "Language cafés", "p": "Language cafés pair people who want to practise each other's languages. Cafe Lingua is a well-known one. It's built-in conversation, with an easy reason to start talking.", "tags": ["Free", "Groups", "Evening"]},
+        {"t": "Bouldering", "p": "Climbing gyms are among the friendliest places in the city. People share tips on the same problem and cheer each other on, so conversations start on their own.", "tags": ["€€", "Solo-friendly", "Groups", "Indoors"]},
+        {"t": "The public sauna", "p": "In a sauna, people who'd never talk on the metro happily chat on the bench. Kotiharju, Kulttuurisauna and Löyly are all good places to start.", "tags": ["€", "Solo-friendly", "Evening"]},
+        {"t": "Small activities, not big events", "p": "A board game night with three others, a coffee with two people from your course. Small groups around something to do beat big mixers, where everyone stays with the people they came with.", "tags": ["€", "Groups"]}
+      ],
+      "min": "min suggests small activities nearby with people who share your interests, like a board game night with three others, so you meet people around something to do. No group chat to keep alive.",
+      "faq": [
+        ["Is it hard to make friends in Helsinki?", "It can feel slow at first, because Finns rarely start small talk with strangers. It gets much easier around a shared activity: clubs, sports, saunas and small groups doing something together."],
+        ["Where do young people meet in Helsinki?", "Student associations, climbing gyms, language cafés, saunas and small activities like board game nights. People connect best when there's something to do together."],
+        ["Is there an app to meet people in Helsinki in real life?", "Yes. min suggests things to do nearby, right now, alone or with a few people who share an interest. It launches for Helsinki-area students in early 2027."]
+      ],
+      "related": ["exchange-students", "things-to-do-alone", "tonight", "weekend"]
+    },
+    {
+      "slug": "exchange-students",
+      "title": "Making friends as an exchange student in Helsinki",
+      "seo_title": "Exchange student in Helsinki? How to make friends fast",
+      "desc": "New exchange student in Helsinki and don't know anyone? How to make friends in your first weeks: ESN events, student clubs, language cafés, saunas and small activities in English.",
+      "card": "Your first weeks, without knowing anyone: what works and what doesn't.",
+      "answer": "Exchange students in Helsinki make friends fastest in the first few weeks, when everyone is new. Go to ESN events early, join one student club around a real hobby, try a language café, and say yes to small plans. Activities in English are easy to find, and small groups work better than big parties.",
+      "ideas": [
+        {"t": "Go early to ESN events", "p": "The Erasmus Student Network chapters at Helsinki universities run trips, sitsit dinners and city events. In the first weeks everyone is looking for friends, so it's the easiest time to join in.", "tags": ["€", "Groups"]},
+        {"t": "Join one club for a real hobby", "p": "Pick a student club around something you'd do anyway: climbing, choir, photography, board games. You'll meet Finnish students too, not just other exchange students.", "tags": ["Free", "Groups"]},
+        {"t": "Try a sitsit", "p": "A sitsit is a Finnish student dinner party with songs and a song book. It looks strange from the outside and is one of the fastest ways to feel part of student life.", "tags": ["€", "Groups", "Evening"]},
+        {"t": "Language cafés", "p": "Swap English for some Finnish (or any language) at a language café. You get a conversation partner and a reason to come back.", "tags": ["Free", "Groups", "Evening"]},
+        {"t": "Sauna with your new friends", "p": "Nothing turns acquaintances into friends in Finland like a sauna evening. Allas Sea Pool by Market Square and Löyly by the sea are easy first visits.", "tags": ["€€", "Groups", "Evening"]},
+        {"t": "Say yes to small plans", "p": "A coffee with two people from your course beats a club night with two hundred. Small plans are where friendships actually start.", "tags": ["€", "Groups"]}
+      ],
+      "min": "min suggests small activities nearby in English, like a board game night with three other students, so you meet people around something to do instead of at a loud party.",
+      "faq": [
+        ["I'm an exchange student and don't know anyone. Can min help?", "Yes. min suggests small activities nearby in English, like a board game night with three other students, so you meet people around something to do instead of at a loud party."],
+        ["Do I need to speak Finnish to make friends in Helsinki?", "No. Almost everyone in Helsinki speaks English, and most student activities welcome English speakers. Learning a few Finnish words is still appreciated."],
+        ["When is the best time to make friends as an exchange student?", "The first two or three weeks, when everyone is new and looking for friends. Go to events early and say yes to small plans."]
+      ],
+      "related": ["meet-people", "cheap", "saunas", "winter"]
+    },
+    {
+      "slug": "free-hour",
+      "title": "What to do with a free hour in Helsinki",
+      "seo_title": "Got a free hour in Helsinki? 7 things to do right now",
+      "desc": "What to do with a free hour in Helsinki, right now: a coffee nearby, a museum room, a library window seat, a shoreline walk, a quick climb. Spontaneous plans that fit an hour.",
+      "card": "One hour, no plan. Things that fit, close by, right now.",
+      "answer": "A free hour in Helsinki is enough for something real: a coffee and pulla nearby, one room of a museum, a window seat at Oodi, a shoreline walk, or a quick bouldering session. Pick something within ten minutes of where you are, so the hour goes on the thing, not the trip.",
+      "ideas": [
+        {"t": "Coffee and pulla", "p": "Finns drink more coffee than almost anyone. Find a café within a few minutes, order a cinnamon bun, and actually sit down instead of scrolling.", "tags": ["€", "Solo-friendly", "Any weather"]},
+        {"t": "One room of a museum", "p": "You don't need to see a whole museum. Pick one room at Ateneum, Kiasma or the Design Museum and give it your full hour.", "tags": ["€", "Solo-friendly", "Indoors"]},
+        {"t": "A window seat at Oodi", "p": "The top floor of Oodi Central Library looks straight at the Parliament. It's free, central, and a calm hour in the middle of a busy day.", "tags": ["Free", "Solo-friendly", "Indoors"]},
+        {"t": "A shoreline walk", "p": "Wherever you are, the sea is close. Kaivopuisto, Töölönlahti bay or the Kalasatama shore all make a good hour's loop.", "tags": ["Free", "Outdoors"]},
+        {"t": "A quick climb", "p": "An hour is plenty for a bouldering session. Rent shoes, try a few problems, and come back with your head clear.", "tags": ["€€", "Solo-friendly", "Indoors"]},
+        {"t": "A market hall lunch", "p": "The Old Market Hall by the harbour and Hakaniemi Market Hall are good for a quick, proper lunch: soup, salmon, or a pastry to go.", "tags": ["€€", "Indoors"]},
+        {"t": "Join something that's already happening", "p": "The hardest part of a free hour is deciding. Something already planned nearby, with people already going, takes the deciding away.", "tags": ["€", "Groups"]}
+      ],
+      "min": "This is exactly what min is for: open it with a free hour and see a few things to do close by, right now, alone or with people. Time, place and payment come with the offer.",
+      "faq": [
+        ["What can I do in Helsinki with just one hour?", "Have a coffee and pulla nearby, see one room of a museum, sit at a window seat in Oodi Central Library, walk a stretch of shoreline, or do a quick bouldering session."],
+        ["Is there an app that tells me what to do nearby right now?", "Yes. min shows a few things to do close by that you can go to straight away, alone or with people, and you prepay in one tap."],
+        ["What's free to do in central Helsinki?", "Oodi Central Library, the Esplanadi park, the Töölönlahti bay walk and the shoreline from Kaivopuisto are all free and central."]
+      ],
+      "related": ["things-to-do-alone", "tonight", "cheap", "rainy-day"]
+    },
+    {
+      "slug": "rainy-day",
+      "title": "Things to do in Helsinki on a rainy day",
+      "seo_title": "Rainy day in Helsinki? 7 indoor things to do",
+      "desc": "Things to do in Helsinki when it rains: museums, Oodi library, a public sauna, market halls, bouldering, the cinema and board games. Indoor plans that beat staying home.",
+      "card": "Indoor plans that beat staying home: museums, saunas, market halls and more.",
+      "answer": "Rain is when Helsinki's indoor life shines. Spend it in a museum like Amos Rex or the National Museum, at Oodi Central Library, in a public sauna, at a market hall, climbing indoors, or at the cinema. Bad weather is also the easiest excuse to invite someone to a board game afternoon.",
+      "ideas": [
+        {"t": "Museums", "p": "Amos Rex, Ateneum, Kiasma, HAM Helsinki Art Museum, the National Museum of Finland. Rainy afternoons are what museums are for.", "tags": ["€", "Solo-friendly", "Indoors"]},
+        {"t": "Oodi Central Library", "p": "Warm, bright and free. Read, play, use the makerspace, or just watch the rain hit the glass.", "tags": ["Free", "Solo-friendly", "Indoors"]},
+        {"t": "A sauna, of course", "p": "Wet outside, warm inside. A rainy day sauna at Kotiharju or Kulttuurisauna is a very Finnish way to win against the weather.", "tags": ["€", "Solo-friendly", "Indoors"]},
+        {"t": "Market halls", "p": "The Old Market Hall and Hakaniemi Market Hall are dry, warm and full of food. Wander, taste, have lunch.", "tags": ["€€", "Indoors"]},
+        {"t": "Indoor climbing", "p": "Bouldering gyms fill up on rainy days for a reason. Go alone or bring a friend who's never tried.", "tags": ["€€", "Solo-friendly", "Groups", "Indoors"]},
+        {"t": "Board games", "p": "Board game cafés and game bars are made for grey days. Learn a new game with a few people and lose track of time.", "tags": ["€", "Groups", "Indoors"]},
+        {"t": "The cinema", "p": "Cinema Orion for classics, or a big screen for something new. A two-hour escape from the weather.", "tags": ["€", "Solo-friendly", "Indoors", "Evening"]}
+      ],
+      "min": "min shows indoor things to do nearby when the weather turns: a museum hour, a board game table, a climbing drop-in. Alone or with people, prepaid in one tap.",
+      "faq": [
+        ["What is there to do in Helsinki when it rains?", "Museums like Amos Rex, Ateneum and the National Museum, Oodi Central Library, public saunas, market halls, indoor climbing, board game cafés and the cinema."],
+        ["What's free to do indoors in Helsinki?", "Oodi Central Library is free and one of the nicest indoor spaces in the city. Many shopping centres and libraries are free to visit too."],
+        ["Is there an app for indoor activities nearby?", "Yes. min shows things to do close by right now, including indoor activities, alone or with people."]
+      ],
+      "related": ["winter", "things-to-do-alone", "free-hour", "saunas"]
+    },
+    {
+      "slug": "cheap",
+      "title": "Cheap things to do in Helsinki for students",
+      "seo_title": "Cheap things to do in Helsinki for students",
+      "desc": "Cheap and free things to do in Helsinki for students: Oodi library, island walks on an HSL ticket, free parks and shores, student discounts at museums, saunas and small activities.",
+      "card": "Free and cheap plans for a student budget, from islands to libraries.",
+      "answer": "Helsinki has plenty to do on a student budget. Oodi Central Library, the city's parks and shores are free, a regular HSL ticket covers the ferry to Suomenlinna, and most museums, cinemas and climbing gyms give student discounts. Everyday things like a coffee or a game night cost far less than a big event.",
+      "ideas": [
+        {"t": "Oodi Central Library", "p": "Free, central and full of things to do: study spaces, a makerspace, games and a terrace over the city.", "tags": ["Free", "Solo-friendly", "Indoors"]},
+        {"t": "Suomenlinna on an HSL ticket", "p": "The ferry to the sea fortress is part of the public transport network, so a normal ticket gets you there. Bring a snack and spend the afternoon.", "tags": ["€", "Outdoors"]},
+        {"t": "Seurasaari island", "p": "An open-air museum island with old wooden buildings, forest paths and squirrels. Walking around the island is free.", "tags": ["Free", "Outdoors"]},
+        {"t": "Student discounts", "p": "Most museums, cinemas, theatres and climbing gyms in Helsinki have student prices. Always carry your student card and ask.", "tags": ["€", "Solo-friendly"]},
+        {"t": "Beaches and shores", "p": "Hietaniemi beach in summer, and the shoreline walks all year round. The sea is free.", "tags": ["Free", "Outdoors"]},
+        {"t": "Everyday things, made social", "p": "A coffee, a table fee at a game night, a shared sauna turn. Small, cheap plans with a few people beat a €30 event you'll mostly spend in a queue.", "tags": ["€", "Groups"]}
+      ],
+      "min": "min is about everyday things, made interesting: a coffee, a game night, an hour at a museum. Not a €30 event. You prepay the item plus a small fee, and see the full price before you accept.",
+      "faq": [
+        ["What can students do for free in Helsinki?", "Visit Oodi Central Library, walk around Seurasaari island, follow the shoreline from Kaivopuisto, or go to Hietaniemi beach in summer. All free."],
+        ["Do Helsinki museums have student discounts?", "Most do. Carry your student card and ask at the ticket desk."],
+        ["How much does min cost?", "Using min is free, with no subscription. When you join an activity you prepay its item, like the coffee or the museum ticket, plus a small service fee."]
+      ],
+      "related": ["exchange-students", "free-hour", "weekend", "meet-people"]
+    },
+    {
+      "slug": "winter",
+      "title": "Things to do in Helsinki in winter",
+      "seo_title": "Things to do in Helsinki in winter (and beat the dark)",
+      "desc": "Things to do in Helsinki in winter: ice swimming and sauna, skating, cosy cafés, museums, cross-country trails and small plans that get you out of the house during the dark months.",
+      "card": "How to enjoy the dark months: saunas, ice, cafés and plans that get you out.",
+      "answer": "Winter in Helsinki is dark, so the trick is to plan small reasons to go out. Try a sauna and a dip in the sea, skate at an outdoor rink, spend an afternoon in a museum or a cosy café, and meet people indoors over games or food. Getting out once a day makes the dark months far easier.",
+      "ideas": [
+        {"t": "Sauna and an ice dip", "p": "Winter swimming after a sauna is a Helsinki ritual. Löyly and Allas Sea Pool are by the sea, and the cold-then-hot rush is something you won't forget.", "tags": ["€€", "Solo-friendly", "Evening"]},
+        {"t": "Skating", "p": "Outdoor rinks pop up around the city in winter, including the Ice Park by the railway station. Rent skates and go round a few times.", "tags": ["€", "Outdoors", "Evening"]},
+        {"t": "A cosy café afternoon", "p": "Candles, coffee and a long chat. In the dark season, cafés are the city's shared living rooms.", "tags": ["€", "Solo-friendly", "Groups", "Indoors"]},
+        {"t": "Museums and galleries", "p": "Warm, bright and calm. Winter is the perfect time to finally see Amos Rex, Ateneum or the Design Museum.", "tags": ["€", "Solo-friendly", "Indoors"]},
+        {"t": "Snow in Nuuksio or Central Park", "p": "When the snow comes, Central Park and Nuuksio National Park turn into quiet white forests for walking or skiing.", "tags": ["Free", "Outdoors"]},
+        {"t": "Indoor plans with people", "p": "Board games, a cooking night, a climbing session. Plans with others are what get you off the sofa when it's dark at four.", "tags": ["€", "Groups", "Indoors"]}
+      ],
+      "min": "In the dark months, min is a small daily reason to go out: a few things to do nearby right now, alone or with people, already planned and prepaid.",
+      "faq": [
+        ["What do people do in Helsinki in winter?", "Sauna and winter swimming, skating, cosy cafés, museums, walks in the snow, and indoor plans with friends like board games or climbing."],
+        ["How do I cope with the dark winter in Helsinki?", "Go outside in daylight when you can, keep a routine, and plan small reasons to leave the house every day, ideally with other people."],
+        ["Where can I go winter swimming in Helsinki?", "Many saunas by the sea offer a dip in winter. Löyly and Allas Sea Pool are well-known, easy first visits."]
+      ],
+      "related": ["saunas", "rainy-day", "meet-people", "tonight"]
+    },
+    {
+      "slug": "tonight",
+      "title": "Spontaneous things to do in Helsinki tonight",
+      "seo_title": "Things to do in Helsinki tonight (no planning needed)",
+      "desc": "Spontaneous things to do in Helsinki tonight, without planning: an evening sauna, a game night, a late museum, a cinema, a language café or a sunset walk. Ideas for right now.",
+      "card": "No plans tonight? Ideas that work at short notice.",
+      "answer": "For a spontaneous evening in Helsinki, pick something that needs no booking: an evening sauna, a board game café, a film at Cinema Orion, a language café, or a walk along the shore at sunset. The best spontaneous plans are close by and already happening, so you just show up.",
+      "ideas": [
+        {"t": "Evening sauna", "p": "Public saunas are at their best in the evening. Kotiharju in Kallio needs no booking: bring a towel and go.", "tags": ["€", "Solo-friendly", "Evening"]},
+        {"t": "A board game café", "p": "Grab a table, pick a game you've never played, and stay for a few rounds. Easy with friends, and fun with new people too.", "tags": ["€", "Groups", "Evening", "Indoors"]},
+        {"t": "A film at Cinema Orion", "p": "The national film archive's cinema shows classics and rarities most evenings. Buy a ticket at the door.", "tags": ["€", "Solo-friendly", "Evening"]},
+        {"t": "A language café", "p": "Show up, sit at a table for the language you want to practise, and talk. No preparation needed.", "tags": ["Free", "Groups", "Evening"]},
+        {"t": "Sunset by the sea", "p": "In summer the light lasts late. Walk from Kaivopuisto to Hernesaari, or sit on the rocks at Lauttasaari.", "tags": ["Free", "Outdoors", "Evening"]},
+        {"t": "Join a plan that's already happening", "p": "Spontaneous is easier when someone else did the planning. Look for small things nearby with spots still open.", "tags": ["€", "Groups", "Evening"]}
+      ],
+      "min": "min shows live offers nearby that start soon, with spots still open: a game night, a sauna turn, a coffee. Tap once, prepay, and go. No planning, no group chat.",
+      "faq": [
+        ["What can I do in Helsinki tonight without booking?", "Go to a public sauna like Kotiharju, a board game café, Cinema Orion, a language café, or walk the shore at sunset. None of these need advance booking."],
+        ["Is there an app for spontaneous plans in Helsinki?", "Yes. min shows things to do nearby that start soon, alone or with people, with the time, place and payment sorted in one tap."],
+        ["What's a good evening activity alone in Helsinki?", "An evening sauna, a film at Cinema Orion, or a long walk along the sea. All are easy and normal to do alone."]
+      ],
+      "related": ["free-hour", "weekend", "saunas", "meet-people"]
+    },
+    {
+      "slug": "saunas",
+      "title": "Public saunas in Helsinki: a first-timer's guide",
+      "seo_title": "Public saunas in Helsinki: a first-timer's guide",
+      "desc": "A first-timer's guide to public saunas in Helsinki: Kotiharju, Löyly, Allas Sea Pool and Kulttuurisauna, what to bring, sauna etiquette, and how to go alone or with friends.",
+      "card": "Where to go, what to bring, and how not to be nervous about it.",
+      "answer": "Helsinki's public saunas are easy for first-timers. Kotiharju in Kallio is the classic wood-heated neighbourhood sauna, Löyly and Allas Sea Pool sit right by the sea, and Kulttuurisauna is a calm spot on the Hakaniemi shore. Bring a towel, shower first, and sit where you like: people happily go alone or in groups.",
+      "ideas": [
+        {"t": "Kotiharjun sauna", "p": "A traditional public sauna in Kallio, heated with wood for nearly a century. Locals cool off on the street outside in their towels. The most authentic first sauna you can have.", "tags": ["€", "Solo-friendly", "Evening"]},
+        {"t": "Löyly", "p": "A striking wooden building by the sea in Hernesaari, with saunas, a restaurant and steps straight into the water.", "tags": ["€€", "Groups", "Outdoors"]},
+        {"t": "Allas Sea Pool", "p": "Pools and saunas next to Market Square, with a view of the harbour. Easy to combine with a walk in the centre.", "tags": ["€€", "Groups", "Outdoors"]},
+        {"t": "Kulttuurisauna", "p": "A small, calm sauna on the shore at Hakaniemi, designed for quiet. Good if you'd like your first sauna to be peaceful.", "tags": ["€", "Solo-friendly"]},
+        {"t": "The etiquette, in short", "p": "Shower before you go in, sit on your towel, and throw water on the stones only after asking. Most public saunas are gender-separated or swimsuit-friendly, so check before you go.", "tags": ["Free"]},
+        {"t": "Go with someone new", "p": "A sauna turns small talk into real conversation. Inviting a new friend to the sauna is a very Finnish way to say you'd like to know them better.", "tags": ["€", "Groups"]}
+      ],
+      "min": "Sauna evenings are a natural min activity: join a few people nearby for a sauna turn, or go alone. The time and place are set, and you prepay in one tap.",
+      "faq": [
+        ["Can I go to a public sauna alone in Helsinki?", "Yes. Going to a public sauna alone is very common, and bench conversations with strangers are part of the experience."],
+        ["What should I bring to a Helsinki public sauna?", "A towel, something to sit on, flip-flops and a swimsuit if the sauna is mixed. Some saunas rent towels."],
+        ["What's the most traditional public sauna in Helsinki?", "Kotiharjun sauna in Kallio is the classic: a wood-heated neighbourhood sauna that has been running for nearly a century."]
+      ],
+      "related": ["winter", "things-to-do-alone", "tonight", "exchange-students"]
+    },
+    {
+      "slug": "weekend",
+      "title": "A spontaneous weekend in Helsinki",
+      "seo_title": "Spontaneous weekend plans in Helsinki",
+      "desc": "Spontaneous weekend plans in Helsinki: an island morning, a market hall lunch, a museum afternoon, a sauna evening, a forest hike in Nuuksio. Ideas you can start without booking.",
+      "card": "A weekend you don't have to plan: islands, markets, forests and saunas.",
+      "answer": "A good Helsinki weekend needs almost no planning. Take a ferry to Suomenlinna in the morning, have lunch at a market hall, spend the afternoon in a museum or on Seurasaari, and finish with a sauna by the sea. If you want nature, Nuuksio National Park is a bus ride away.",
+      "ideas": [
+        {"t": "An island morning", "p": "Suomenlinna by ferry from Market Square, or Seurasaari by bus or bike. Both feel like a trip, an hour from your bed.", "tags": ["€", "Outdoors"]},
+        {"t": "Market hall lunch", "p": "The Old Market Hall by the harbour or Hakaniemi Market Hall. Soup, fish, pastries, and plenty of people-watching.", "tags": ["€€", "Indoors"]},
+        {"t": "A museum afternoon", "p": "Amos Rex, Ateneum or the Design Museum. Weekends are a good time to catch the big exhibitions.", "tags": ["€", "Solo-friendly", "Indoors"]},
+        {"t": "Nuuksio National Park", "p": "Forests, lakes and marked trails in Espoo, reachable by public transport. A proper hike without leaving the city region.", "tags": ["Free", "Outdoors"]},
+        {"t": "A sauna evening", "p": "End the weekend warm. Löyly or Allas by the sea, or the old-school Kotiharju in Kallio.", "tags": ["€", "Evening"]},
+        {"t": "Something with new people", "p": "Weekends are when small group plans fill fastest: a game afternoon, a climbing session, a long brunch.", "tags": ["€", "Groups"]}
+      ],
+      "min": "min shows what's on nearby this weekend, right when you're free: small activities alone or with people, already planned and prepaid.",
+      "faq": [
+        ["What can I do in Helsinki at the weekend without planning?", "Take the ferry to Suomenlinna, have lunch at a market hall, visit a museum, walk Seurasaari island, or go to a sauna in the evening. None of these need advance booking."],
+        ["Can I go hiking near Helsinki?", "Yes. Nuuksio National Park in Espoo has forests, lakes and marked trails, and is reachable by public transport."],
+        ["Is there an app for last-minute plans in Helsinki?", "Yes. min shows things to do nearby that you can join right away, alone or with people."]
+      ],
+      "related": ["tonight", "cheap", "meet-people", "free-hour"]
+    }
+  ]
+}
